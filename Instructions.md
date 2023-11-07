@@ -70,7 +70,7 @@ label:
 
 Add text on screen.
 
-`AddText string pos=x,y size=1 font="White" align=c|l|r col1=255,255,255 col2=255,255,255 value=0.5`
+`AddText string pos=numX,numY size=num font=string align=c|l|r col1=numR,numG,numB col2=numR,numG,numB value=0.5`
 
 ```
 jump label:
