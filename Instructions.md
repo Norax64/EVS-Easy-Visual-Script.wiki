@@ -3,8 +3,33 @@
 All instructions have whitespace as parameter separator.
 You can use functions as parameter
 ## Console
+<details>
+<summary>Show</summary>
 Show text on debug screen
 
-`Console "My text"`
+`Console string`
 
-`Console Add(2,5)`
+```
+Console "My Text"
+Console Add(2,5)
+```
+</details>
+
+## DoTrue
+<details>
+<summary>Show</summary>
+
+execute an instruction if the condition is true.
+
+You can use Test(), Any() and All()
+
+`DoTrue bool <instruction>`
+
+```
+DoTrue true Console("true")
+DoTrue Test(5,>,2) Console("5 is greater than 2")
+```
+
+</details>
+
+
