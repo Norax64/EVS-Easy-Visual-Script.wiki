@@ -47,4 +47,37 @@ DoFor $i 1 -5 Console($i)  (result: 1 0 -1 -2 -3 -4 -5)
 
 </details>
 
+## Jump
+<details>
+<summary>Show</summary>
+
+Jump to specific label.
+
+`Jump label:`
+
+```
+jump label:
+! instruction ignored
+label:
+! instruction executed
+```
+
+</details>
+
+## AddText
+<details>
+<summary>Show</summary>
+
+Add text on screen.
+
+`AddText string pos=x,y size=1 font="White" align=c|l|r col1=255,255,255 col2=255,255,255 value=0.5`
+
+```
+jump label:
+! instruction ignored
+label:
+! instruction executed
+```
+
+</details>
 
