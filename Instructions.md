@@ -32,4 +32,19 @@ DoTrue Test(5,>,2) Console("5 is greater than 2")
 
 </details>
 
+## DoFor
+<details>
+<summary>Show</summary>
+
+Repeat an instruction.
+
+`DoFor $var startindex endindex <instruction>`
+
+```
+DoFor $i 1 10 Console($i) 
+DoFor $i 1 -5 Console($i)
+```
+
+</details>
+
 
