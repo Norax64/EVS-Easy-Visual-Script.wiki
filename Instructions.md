@@ -15,13 +15,15 @@ Console Add(2,5)
 ```
 </details>
 
-## DoTrue
+## DoTrue, DoFalse
 <details>
 <summary>Show</summary>
 
-execute an instruction if the condition is true.
+execute an instruction if the condition is true or false.
 
 You can use Test(), Any() and All()
+
+`DoTrue bool <instruction>`
 
 `DoTrue bool <instruction>`
 
