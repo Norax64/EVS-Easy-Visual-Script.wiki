@@ -2,7 +2,7 @@
 
 * Instructions
     * [Console](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#console)
-    * AddText
+    * [AddText](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#addtext)
 
 * Functions
     * [Math](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Functions#math)
