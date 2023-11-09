@@ -5,5 +5,6 @@
     * AddText
 
 * Functions
+    * [Math](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Functions#math)
 
 * BlockData
