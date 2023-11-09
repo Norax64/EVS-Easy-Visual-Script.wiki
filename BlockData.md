@@ -1,13 +1,37 @@
 # Grid
 Get infos about grids and blocks
 
+<details>
+<summary>Show</summary>
+
 ### Name
+Get the name of the current grid
 
 `Grid.Name()`
 
-`operator` + - * /
+```
+var MyVar=Grid.Name()
+```
+
+### Id
+Get the Id of the current grid
+
+`Grid.Id()`
 
 ```
-Math(5,+,4)
-Math(MyVar,/,2)
+var MyVar=Grid.Id()
 ```
+
+### GetConnectedGrid
+Get list of connected grid
+
+`Grid.GetConnectedGrid(return=name|id:link=logic|physic|mechanic|electric)`
+
+`return=name|id` return names or the ids of found grids
+
+`link=logic|physic|mechanic|electric` 
+
+```
+var MyVar=Grid.Id()
+```
+</details>
