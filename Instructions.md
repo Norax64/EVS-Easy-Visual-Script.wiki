@@ -122,7 +122,7 @@ AddFrame pos=0.5,0.5 size=0.5,0.5 col1=0,100,220
 
 Add progress bar on screen.
 
-`AddBar pos=X,Y size=X,Y align=c|l|r gradient=bool col1=R,G,B,A col2=R,G,B,A value=num` bordercol=R,G,B,A backcol=R,G,B,A
+`AddBar pos=X,Y size=X,Y align=c|l|r gradient=bool col1=R,G,B,A col2=R,G,B,A value=num bordercol=R,G,B,A backcol=R,G,B,A`
 
 `pos=X,Y` : position on screen, in pixel or ratio between 0 to 1 (default: pos=0.5,0.5)
 
