@@ -54,6 +54,10 @@ You can also assign a new value to one of the elements of the array "var[1]=50"
     MyVar[1]=50
     Console MyVar[1]    // 50
 
+### Instructions
+
+An instruction performs a specific action, composed of parameters separated by whitespace. Some parameters have default values and can be omitted.
+
 
 
 
