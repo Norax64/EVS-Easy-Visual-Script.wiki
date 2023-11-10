@@ -54,7 +54,7 @@ Get block list
 
 `type=string` Filter blocks by TypeId. (default: TerminalBlock) 
 
-You con found all TypeId at [MDK-SE](https://github.com/malware-dev/MDK-SE/wiki/Type-Definition-Listing#blocks)
+You can found all TypeId at [MDK-SE](https://github.com/malware-dev/MDK-SE/wiki/Type-Definition-Listing#blocks)
 
 ex: MyObjectBuilder_**TerminalBlock** (remove "MyObjectBuilder_")
 
