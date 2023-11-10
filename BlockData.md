@@ -4,19 +4,19 @@ Get infos about grids and blocks
 <details>
 <summary>Show</summary>
 
-### Name
+### GetName
 Get the name of the current grid
 
-`Grid.Name()`
+`Grid.GetName()`
 
 ```
 var MyVar=Grid.Name()
 ```
 
-### Id
+### GetId
 Get the Id of the current grid
 
-`Grid.Id()`
+`Grid.GetId()`
 
 ```
 var MyVar=Grid.Id()
