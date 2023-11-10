@@ -14,3 +14,4 @@
     * [GetIf](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Functions#getif)
 
 * BlockData
+    * [Grid](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Functions#grid)
