@@ -3,7 +3,11 @@
 * [Instructions](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions)
     * [Console](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#console)
     * [DoTrue, DoFalse](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#dotrue)
+    * [Jump](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#jump)
     * [AddText](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#addtext)
+    * [AddIcon](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#addicon)
+    * [AddFrame](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#addframe)
+    * [AddBar](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#addbar)
 
 * [Functions](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Functions)
     * [Math](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Functions#math)
