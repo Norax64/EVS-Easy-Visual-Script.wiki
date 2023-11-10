@@ -45,6 +45,8 @@ You can use "&" to concat string
 
 In this example, each time the script is executed, the "MyVar" variable is cleared/declared and incremented by 1, and will always display the value "11". "MyPers" will increment by 1 each time the script is executed
 
+***
+
 A variable can contain several elements and form an array, with the separator ";". You can call each element with "var[index]".
 
 You can also assign a new value to one of the elements of the array "var[1]=50"
@@ -55,6 +57,19 @@ You can also assign a new value to one of the elements of the array "var[1]=50"
     Console MyVar[3]    // 30
     MyVar[1]=50
     Console MyVar[1]    // 50
+
+***
+
+A variable can have distinct components and form a structure. You can access and modify the values of each component.
+
+`var MyVar={Name=Value,Name2=Value}` Content must be inside '{}' and each components are separated by ','
+
+    var MyStruct={Name="Paul",Age=38}
+    Console MyStruct.Name   // return Paul
+    Console MyStruct.Age    // return 38
+    // edit component
+    MyStruct.Age=41
+    Console MyStruct.Age    // return 41
 
 ### Getting started
 
