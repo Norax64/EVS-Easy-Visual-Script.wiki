@@ -12,6 +12,11 @@ Console "My Text"
 Console Math(5,+,2)
 ```
 
+## Exit
+Stop script execution
+
+`Exit`
+
 ## DoTrue, DoFalse
 
 Execute an instruction if the condition is true or false.
