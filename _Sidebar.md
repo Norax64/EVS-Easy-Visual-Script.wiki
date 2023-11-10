@@ -2,6 +2,7 @@
 
 * [Instructions](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions)
     * [Console](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#console)
+    * [Exit](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#exit)
     * [DoTrue, DoFalse](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#dotrue)
     * [Jump](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#jump)
     * [AddText](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#addtext)
