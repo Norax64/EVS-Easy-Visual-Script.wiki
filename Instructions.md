@@ -145,7 +145,5 @@ If posX is greater than posY, the progress bar is horizontal (Otherwise vertical
 `backcol` : background color (default: backcol=0,0,0,0) 
 
 ```
-AddBar pos=0.5,0.5 size=0.5,0.5 col1=255,0,0 col2=0,255,0 value=0.5
+AddBar pos=0.2,0.5 size=0.5,0.05 col1=255,0,0 col2=0,255,0 value=0.5
 ```
-
-
