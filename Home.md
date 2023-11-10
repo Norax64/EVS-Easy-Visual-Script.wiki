@@ -11,6 +11,8 @@ The script is composed of variables, instructions, functions and block data.
 
 Options are available in custom data of block.
 
+You can comment your code with "//" or multi line comment with "*//" and "//*"
+
 ### Options
 
 `UpdateSecond=second` Time in second to refresh script and screen (default: UpdateSecond=1)
