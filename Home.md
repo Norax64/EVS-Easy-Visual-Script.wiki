@@ -54,9 +54,24 @@ You can also assign a new value to one of the elements of the array "var[1]=50"
     MyVar[1]=50
     Console MyVar[1]    // 50
 
-### Instructions
+### Getting started
 
-An instruction performs a specific action, composed of parameters separated by whitespace. Some parameters have default values and can be omitted.
+Create your first script with this code:
+
+    // ====================
+    // My first script
+    // ====================
+    var hello="Hello World !"
+    // add the text to screen
+    AddText hello pos=0.5,0.5 size=1 align=c color=150,150,150
+    // add a border
+    AddFrame pos=0.5,0.5 size=0.5,0.5 col1=0,100,220
+
+1. Place the code in public text of block's screen
+2. Change "content" TextAndImage to Script
+3. Load [AVS] Adv. Visual Script
+
+If you change the code (in Public Text) or options (in Custom Data), you need to reload the script. Change the current script to another and reload [AVS] Adv. Visual Script
 
 
 
