@@ -71,7 +71,7 @@ AddText "My text" pos=0.1,0.5 size=1.5 font="Monospace" col1=255,0,0 col2=0,255,
 
 Add texture on screen.
 
-`AddIcon string pos=X,Y size=X,Y orient=num align=c|l|r col1=R,G,B,A col2=R,G,B,A value=num` preserveratio=bool
+`AddIcon string pos=X,Y size=X,Y orient=num align=c|l|r col1=R,G,B,A col2=R,G,B,A value=num preserveratio=bool`
 
 `string` : Texture name (see list of vanilla texture : [MDK-SE](https://github.com/malware-dev/MDK-SE/wiki/Sprite-Listing))
 
