@@ -17,7 +17,7 @@ Options are available in custom data of block.
 
 `BackgroundColor=R,G,B` Sreen background color (default: BackgroundColor=0,0,0)
 
-`DebugTextPanel=string` Name of a simple text panel to show debug infos of the script execution (Console instruction show info on debug screen)
+`DebugTextPanel=string` Name of a simple text panel to show debug infos of the script execution ([Console](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#console) instruction show info on debug screen)
 
 `ShowGrid=bool` Show a custom grid to help you to place elements on screen (default: ShowGrid=true)
 
