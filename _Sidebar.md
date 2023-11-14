@@ -9,7 +9,7 @@
     * [AddIcon](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#addicon)
     * [AddFrame](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#addframe)
     * [AddBar](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#addbar)
-    * [AddGraph](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#addgrapf)
+    * [AddGraph](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#addgraph)
 
 * [Functions](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Functions)
     * [Math](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Functions#math)
