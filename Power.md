@@ -10,7 +10,8 @@ Return a structure like this : {current=value,max=value,ratio=value,percent=valu
 
 `Power.Output(name|group|id=string:unit=kilo|mega|giga:subgrid=bool)`
 
-`name|group|id=string` Find blocks based on the tag name, the group name or list of ids (for ids you must to use array[] see [Grid.GetBlocks](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Grid/#getblocks) for example)
+`name|group|id=string` Find blocks based on the tag name, the group name or list of ids (for ids you must to use array[] see              
+                       [Grid.GetBlocks](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Grid/#getblocks) for example)
 
 `unit=kilo|mega|giga` Return a formated number (default unit=mega)
 
