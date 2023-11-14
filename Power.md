@@ -33,6 +33,9 @@ Return a structure like this : {current=value,max=value,ratio=value,percent=valu
 
 Exactly same parameters as [Power.Output()](#output)
 
+    var myvar=Power.Input(name="battery")
+    Console myvar.current & "/" & myvar.max & " MW (" & myvar.percent & " %)"
+
 ***
 
 ### Stored
@@ -42,3 +45,6 @@ Power stored, only for batteries
 Return a structure like this : {current=value,max=value,ratio=value,percent=value}
 
 Exactly same parameters as [Power.Output()](#output)
+
+    var myvar=Power.Stored(name="battery")
+    Console myvar.current & "/" & myvar.max & " MWH (" & myvar.percent & " %)"
