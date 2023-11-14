@@ -1,9 +1,6 @@
 # Grid
 Get infos about grids and blocks
 
-<details>
-<summary>Show</summary>
-
 ### GetName
 Get the name of the current grid
 
@@ -77,4 +74,3 @@ Get block list in group
 ```
 Grid.GetBlockGroup("g.Batteries") // return the list of ids of all blocks in the group called "g.Batteries"
 ```
-</details>
