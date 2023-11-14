@@ -23,17 +23,19 @@ You can comment your code with "//" or multi line comment with "\*//" and "//\*"
 
 `ShowGrid=bool` Show a custom grid to help you to place elements on screen (default: ShowGrid=true)
 
+`GridType=ratio|pixel` If ShowGrid=true, draw a grid with pixel or ratio between 0 to 1 (default: GridType=ratio)
+
 ### Variables
 
-There are two types of variable : variable 'var' and pesistant 'pers'
+There are two types of variable : variable 'var' and pesistant 'pers'.
 
-the "var" are reset each time the script is executed
+the "var" are reset each time the script is executed.
 
-the "pers" keep the last assigned value and are reset if the script or world is reloaded
+the "pers" keep the last assigned value and are reset if the script or world is reloaded.
 
-A variable must be declared before being used
+A variable must be declared before being used.
 
-You can use "&" to concat string
+You can use "&" to concat string.
 
     var MyVar=10
     pers MyPers=0
@@ -43,11 +45,11 @@ You can use "&" to concat string
     Console "var: " & MyVar     // result on debug screen : var: 11
     Console "pers:" & MyPers    // result on debug screen : pers: 1    pers: 2    pers: 3    ...
 
-In this example, each time the script is executed, the "MyVar" variable is cleared/declared and incremented by 1, and will always display the value "11". "MyPers" will increment by 1 each time the script is executed
+In this example, each time the script is executed, "MyVar" is cleared/declared and incremented by 1, and will always display the value "11". "MyPers" will increment by 1 each time the script is executed.
 
 ***
 
-A variable can contain several elements and form an array, with the separator ";". You can call each element with "var[index]".
+A variable can contain several values and form an array, with the separator ";". You can call each value with "var[index]".
 
 You can also assign a new value to one of the elements of the array "var[1]=50"
 
@@ -71,6 +73,14 @@ A variable can have distinct components and form a structure. You can access and
     MyStruct.Age=41
     Console MyStruct.Age    // return 41
 
+***
+
+You can perform direct operation on variable with "+=" "-=" "*=" "/="
+
+    var myvar=10
+    myvar += 1
+    Console myvar  // result: 11
+
 ### Getting started
 
 Create your first script with this code:
@@ -80,15 +90,15 @@ Create your first script with this code:
     // ====================
     var hello="Hello World !"
     // add the text to screen
-    AddText hello pos=0.5,0.5 size=1 align=c color=150,150,150
+    AddText hello pos=0.5;0.5 size=1 align=c color=150;150;150
     // add a border
-    AddFrame pos=0.5,0.5 size=0.5,0.5 col1=0,100,220
+    AddFrame pos=0.5;0.5 size=0.5;0.5 col1=0;100;220
 
 1. Place the code in public text of block's screen
 2. Change "content" TextAndImage to Script
 3. Load [AVS] Adv. Visual Script
 
-If you change the code (in Public Text) or options (in Custom Data), you need to reload the script. Change the current script to another and reload [AVS] Adv. Visual Script
+If you change the code (in Public Text) or options (in Custom Data), you need to reload the script. Change the current script to another and reload [AVS] Adv. Visual Script.
 
 
 
