@@ -4,7 +4,7 @@
     * [Console](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#console)
     * [Exit](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#exit)
     * [DoTrue, DoFalse](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#dotrue)
-    * [DoFor, DoFalse](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#dofor)
+    * [DoFor](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#dofor)
     * [Jump](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#jump)
     * [AddText](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#addtext)
     * [AddIcon](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#addicon)
