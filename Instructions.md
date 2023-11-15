@@ -30,6 +30,17 @@ DoTrue true Console "true"
 DoTrue Test(5,>,2) Console "5 is greater than 2"
 ```
 
+## DoFor
+
+Repeat instruction.
+
+`DoFor inexname startindex endindex <instruction>`
+
+```
+DoFor index 1 10 Console index    // 1 2 3 4 5 6 7 8 9 10
+DoFor index -1 10 Console index  // -1 0 1 2 3 4 5 6 7 8 9 10
+```
+
 ## Jump
 
 Jump to specific label.
