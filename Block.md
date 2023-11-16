@@ -34,7 +34,7 @@ Return a structure like this : {AccumulatedDamage=num,BuildIntegrity=num,BuildLe
 
 ### GetProperty
 
-Get the value of specific property see (Terminal-Properties-and-Actions)[https://github.com/malware-dev/MDK-SE/wiki/List-Of-Terminal-Properties-and-Actions]
+Get the value of specific property see [Terminal-Properties-and-Actions](https://github.com/malware-dev/MDK-SE/wiki/List-Of-Terminal-Properties-and-Actions)
 
 `Block.GetProperty(NameOrId:property)`
 
@@ -43,5 +43,19 @@ Get the value of specific property see (Terminal-Properties-and-Actions)[https:/
 `string property` Property name
 
     console "ShowInTerminal: " & Block.GetProperty("MyBlock":"ShowInTerminal")
+
+***
+
+### GetPropertyList
+
+Get complete list of properties with name,type and value
+
+return an array like this : Name,Type,Value;Name,Type,Value ...
+
+`Block.GetPropertyList(NameOrId)`
+
+`NameOrId` Find the first found block with name or id
+
+    console Block.GetPropertyList("MyBlock")
 
 ***
