@@ -23,4 +23,5 @@
 
 * [BlockData](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/BlockData)
     * [Grid](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Grid)
+    * [Block](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Block)
     * [Power](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Power)
