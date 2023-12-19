@@ -1,15 +1,14 @@
 # Instructions
-***
-All instructions have whitespace as parameter separator.
-You can use functions inside parameter
+
+An instruction execute a command
+
 ## Console
-Show text on debug screen
+Show text on debug screen (you need to define a debug text panel in "CustomData")
 
 `Console string`
 
 ```
 Console "My Text"
-Console Math(5,+,2)
 ```
 
 ## Exit
@@ -17,28 +16,25 @@ Stop script execution
 
 `Exit`
 
-## DoTrue, DoFalse
+## If
 
-Execute an instruction if the condition is true or false.
+Execute an instruction if the condition is true.
 
-`DoTrue bool <instruction>`
-
-`DoTrue bool <instruction>`
+`If <bool> then <instruction>`
 
 ```
-DoTrue true Console "true"
-DoTrue Test(5,>,2) Console "5 is greater than 2"
+If Op(5 > 2) then Console "true"
 ```
 
-## DoFor
+## For
 
 Repeat instruction.
 
-`DoFor inexname startindex endindex <instruction>`
+`For <inexname> from <startindex> to <endindex>  do <instruction>`
 
 ```
-DoFor index 1 10 Console index    // 1 2 3 4 5 6 7 8 9 10
-DoFor index -1 10 Console index  // -1 0 1 2 3 4 5 6 7 8 9 10
+For index from 1 to 10 do Console index    // 1 2 3 4 5 6 7 8 9 10
+For index from -1 to 10 do Console index   // -1 0 1 2 3 4 5 6 7 8 9 10
 ```
 
 ## Jump
@@ -58,29 +54,23 @@ Console "executed"
 
 Add text on screen.
 
-`AddText string pos=X;Y size=num font=string align=c|l|r col1=R;G;B;A col2=R;G;B;A ratio=num`
+`AddText(string,pos=struct,scale=num,font=string,align=alignment,color=struct)`
 
 `string` Custom text
 
-`pos=X;Y` Position on screen, in pixel or ratio between 0 to 1 (default: pos=0.5;0.5)
+`pos=struct` Position on screen, in pixel or ratio between 0 to 1 (default: pos={X:0.5 Y:0.5})
 
-`size` Scale size (default: size=1.0)
+`scale=num` Scale size (default: scale=1.0)
 
-`font` FontId (default: font="White")
+`font=string` FontId (default: font="White")
 
-`align` Text alignment left|right|center or l|r|c (default: align=left)
+`align=alignment` Text alignment left|right|center or l|r|c (default: align=center)
 
-`col1` Primary color in R;G;B;\A (\Alpha is optionnal, 255 by default. default: col1=255;255;255;255)
-
-`col2` Secondary color, if 'ratio' is used, in R;G;B;\A (default: col2=0;0;0;0) 
-
-`ratio` Ratio between 0 to 1 (Used with col1 and col2 to create gradient color)
-
-Gradient example: 'col1=255;0;0 col2=0;255;0 value=0.5' result color: 128;128;0
+`color=struct` color in R G B A (\Alpha is optionnal, 255 by default. default: color={R:255 G:255 B:255 A:255)
 
 ```
-AddText "My text" pos=0.5;0.5
-AddText "My text" pos=0.1;0.5 size=1.5 font="Monospace" col1=255;0;0 col2=0;255;0 value=0.5
+AddText("My text",pos={X:0.5 Y:0.5})
+AddText("My text",pos={X:0.1 Y:0.5},scale=1.5,font="Monospace",color={R:0 G:200 B:0})
 ```
 
 ## AddIcon
