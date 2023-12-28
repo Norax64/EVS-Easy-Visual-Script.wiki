@@ -19,9 +19,9 @@ The script is composed of variables, instructions, functions and block data.
 
 Script and screen options are available in "custom data" of block.
 
-You can comment your code with "//" or multi line comment with "\*//" and "//\*"
+You can comment your code with "//"
 
-It is possible to create "routines" and call a routine with custom arguments at any time.
+It is possible to create "routines" and call a routine at any time.
 
 ### Options
 
@@ -61,39 +61,48 @@ RunOption:
 
 ### ScriptArgument
 
-You can add many arguments to your script and call this script from another script or directly from the programmable block.
+You can add many arguments to your script and call this script with instruction.
 
 Important: You can define only one script per screen
 
-ex: the first script (in first screen)
+ex: Create first script
 
-    EVS:"FirstScript":Stop:MyArg
-    AddText(MyArg,pos={X:0.5 Y:0.5},scale=1.0)
+    EVS:"MyFirstScript":Stop:MyArg
+    AddText(MyArg)
 
-the second script (in second screen)
+And the second script
 
-    EVS:"SecondScript":Once
-    Script.EditArgument("FirstScript","Hello World !")
-    Script.Run("FirstScript")
+    EVS:"MySecondScript":Once
+    ProgramBlock.Run(Me,"MyFirstScript","Hello World !")
     
 Here, the first script is stopped and the second script run the first script with the argument MyArg="Hello World !"
 
-You can run the first script from the programmable block. Use this argument example in the terminal block: -run "FirstScript" "Hello baby !"
+You can run the first script directly from the programmable block. Use this argument example in the terminal block: -run "FirstScript" "Hello World !"
 
 ### Routines
 
-You can create routine in the code and execute this routine with custom arguments
+You can create routine in the code
 
     EVS:"Test":Once
-    RunRoutine("MyRout_1","Hello ")
+    CallRoutine("MyRout_1")
     
-    Routine:"MyRout_1":Arg1
-    Console "run MyRout_1"
-    RunRoutine("MyRout_2","World ","!")
+    ROUT:"MyRout_1"
+    console "run MyRout_1"
+    CallRoutine("MyRout_2")
     
-    Routine:"MyRout_2":Arg2:Arg3
-    Console "run MyRout_2"
-    Console Arg1 & Arg2 & Arg3  // Hello World !
+    ROUT:"MyRout_2"
+    console "run MyRout_2"
+
+Another more complex example
+
+    EVS:"Test":Once
+    for i=1 to 5 do CallRoutine("MyRout_1")
+    
+    ROUT:"MyRout_1"
+    for j=1 to 5 do CallRoutine("MyRout_2")
+    
+    ROUT:"MyRout_2"
+    console "i=" & i & " : j=" & j
 
 ### Variables
 
@@ -105,18 +114,30 @@ the "pers" keep the last assigned value and are reset if the script or world is 
 
 A variable must be declared before being used.
 
-You can use "&" to concat string.
+***
+
+There are predefined variables:
+
+Me : id of the current programmable block defined by Tag
+
+PixelX : the ratio value of 1 pixel (ex: Large screen 1024*512 pixel: 1 / 1024 = 0.0009765625)
+
+PixelY : the ratio value of 1 pixel (ex: Large screen 1024*512 pixel: 1 / 512 = 0.001953125)
+
+***
+
+You can use "&" to concat value.
 
     EVS:"Test":Start
-    var MyVar = 10
-    pers MyPers = 0
+    var myvar = 10
+    pers mypers = 0
     
-    MyVar += 1
-    MyPers += 1
-    Console "var: " & MyVar     // result on debug screen : var: 11
-    Console "pers: " & MyPers   // result on debug screen : pers: 1    pers: 2    pers: 3    ...
+    myvar = Add(myvar,1)
+    mypers = Add(mypers,1)
+    console "var: " & myvar     // result on debug screen : var: 11
+    console "pers: " & mypers   // result on debug screen : pers: 1    pers: 2    pers: 3    ...
 
-In this example, each time the script is executed, "MyVar" is cleared/declared and incremented by 1, and will always display the value "11". "MyPers" will increment by 1 each time the script is executed.
+In this example, each time the script is executed, "myvar" is cleared/declared and incremented by 1, and will always display the value "11". "mypers" will increment by 1 each time the script is executed.
 
 ***
 
@@ -125,43 +146,32 @@ A variable can contain several values and form an array, with the separator ";".
 You can also assign a new value to one of the elements of the array "var[1]=50"
 
     EVS:"Test":Once
-    var MyVar=10;20;30
-    Console MyVar       // 10;20;30
-    Console MyVar[1]    // 10
-    Console MyVar[3]    // 30
-    MyVar[1]=50
-    Console MyVar[1]    // 50
+    var myvar=10;20;30
+    Console myvar       // 10;20;30
+    Console myvar[1]    // 10
+    Console myvar[3]    // 30
+    myvar[1]=50
+    console myvar[1]    // 50
 
 ***
 
 A variable can have distinct components and form a structure. You can access and modify the values of each component.
 
-`var MyVar={Name:Value Name2:Value}` Content must be inside '{}'
+`var MyVar=value1:value2:value3`
 
     EVS:"Test":Once
-    var MyStruct={Name:"Paul" Age:38}
-    Console MyStruct.Name   // Paul
-    Console MyStruct.Age    // 38
+    var MyStruct="Paul":38
+    console MyStruct:1   // Paul
+    console MyStruct:2   // 38
     // edit component
-    MyStruct.Age=41
-    Console MyStruct.Age    // 41
+    MyStruct:1=41
+    console MyStruct:1   // 41
     
 Structures can be defined as an array with the ';' separator.
 
     EVS:"Test":Once
-    var MyStruct={Name:"Paul" Age:38};{Name:"Julien" Age:12}
-    Console MyStruct[2].Name  // Julien
-
-***
-
-You can perform direct operation on variable with "+=" "-=" "*=" "/="
-
-    EVS:"Test":Once
-    var myvar=10
-    myvar += 1
-    Console myvar  // 11
-    
-You can do complexe operation with this function 'Op(expression)'
+    var MyStruct="Paul":38;"Julien":12
+    console MyStruct[2]:1  // Julien
 
 ### Getting started
 
@@ -174,10 +184,10 @@ Create your first script with this code:
     var hello="Hello World !"
     
     // add a border
-    AddFrame(pos={X:0.5 Y:0.5},size={X:0.5 Y:0.5},color={R:0 G:120 B:200})
+    AddFrame(pos=0.5:0.5,size=0.5:0.5,color=0:120:200)
     
     // add text
-    AddText(hello,pos={X:0.5 Y:0.5},color={R:150 G:150 B:150})
+    AddText(hello,pos=0.5:0.5,color=150:150:150)
     
 
 1. Place the code in public text of block's screen
@@ -186,3 +196,15 @@ Create your first script with this code:
 4. Recompile the programmable block
 
 If you change the code (in Public Text) or options (in Custom Data), you need to recompile the programmable block.
+
+### Programmable block argument
+
+You can pass parameters to the programmable block for the following reasons:
+
+1. run specific script with argument(s) ex: `-run "MyFirstScript" "Hello world !"`
+2. edit run option of a script ex: `-edit -option "MyfirstScript" "Once"`
+3. edit script argument(s) ex: `-edit -arg "MyFirstScript" "Hello baby :)"`
+4. edit return value of a script ex: `-edit -return "MyFirstScript" "value"`
+4. send command to other programmable block connected with antenna ex: `-send -run "MyFirstScript" "Hello world !"`
+
+
