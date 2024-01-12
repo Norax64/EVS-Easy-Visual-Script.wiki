@@ -204,6 +204,8 @@ The script is efficient enough to execute several scripts with the same programm
 
 A script can be too complex to execute if it contains too many instructions. You can see the complexity level of a script from the programmable block, as shown in the following image: (This is the percentage of complexity)
 
+![](https://github.com/Norax64/AVS-Advanced-Visual-Script/blob/main/Resources/PB_infos.png)
+
 If the percentage is greater than 95%, your script will not be executed until the end.
 
 ### Link
