@@ -192,6 +192,14 @@ You can pass parameters to the programmable block for the following reasons:
 4. edit return value of a script ex: `-edit -return "MyFirstScript" "value"`
 5. send command to other programmable block connected with antenna ex: `-send -run "MyFirstScript" "Hello world !"`
 
+### Important
+
+The script is case sensitive, so for example AddText is not equal addtext.
+
+A block can contain several screens (cockpit for example). some instructions require to define the block name and the screen index. If there are several screens, the first starts at index 0, the second at index 1 etc.
+
+### Performance
+
 ### Link
 
 https://github.com/malware-dev/MDK-SE/wiki/Type-Definition-Listing
