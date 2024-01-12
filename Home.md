@@ -62,7 +62,7 @@ You can run the first script directly from the programmable block. Use this argu
 You can create routine in the code and call this routine whenever you want
 
     EVS:"Test":Once:0
-    SetDebug("lcd_debug",index=0) // show degub info 
+    SetDebug("lcd_debug",index=0) // show degub info on a the screen called 'lcd_debug' with the index 0
     CallRoutine("MyRout_1")
     
     ROUT:"MyRout_1"
@@ -75,6 +75,7 @@ You can create routine in the code and call this routine whenever you want
 Another more complex example
 
     EVS:"Test":Once:0
+    SetDebug("lcd_debug",index=0)
     for i=1 to 5 do CallRoutine("MyRout_1")
     
     ROUT:"MyRout_1"
@@ -108,6 +109,7 @@ PixelY : the ratio value of 1 pixel (ex: Large screen 1024*512 pixel: 1 / 512 = 
 You can use "&" to concat value.
 
     EVS:"Test":Start:1
+    SetDebug("lcd_debug",index=0)
     var _myvar = 10
     pers _mypers = 0
     
@@ -125,6 +127,7 @@ A variable can contain several values and form an array, with the separator ";".
 You can also assign a new value to one of the elements of the array "var[1]=50"
 
     EVS:"Test":Once:0
+    SetDebug("lcd_debug",index=0)
     var _myvar=10;20;30
     console _myvar       // 10 20 30
     console _myvar[1]    // 10
@@ -139,6 +142,7 @@ A variable can have distinct components and form a structure. You can access and
 `var _myvar=value1:value2:value3`
 
     EVS:"Test":Once:0
+    SetDebug("lcd_debug",index=0)
     var _myStruct="Paul":38
     console _myStruct.1   // Paul
     console _myStruct.2   // 38
@@ -149,6 +153,7 @@ A variable can have distinct components and form a structure. You can access and
 Structures can be defined as an array with the ';' separator.
 
     EVS:"Test":Once:0
+    SetDebug("lcd_debug",index=0)
     var _myStruct="Paul":38;"Julien":12
     console _myStruct[1.1]  // Paul
     console _myStruct[2.1]  // Julien
@@ -186,5 +191,13 @@ You can pass parameters to the programmable block for the following reasons:
 3. edit script argument ex: `-edit -arg "MyFirstScript" "Hello baby"`
 4. edit return value of a script ex: `-edit -return "MyFirstScript" "value"`
 5. send command to other programmable block connected with antenna ex: `-send -run "MyFirstScript" "Hello world !"`
+
+### Link
+
+https://github.com/malware-dev/MDK-SE/wiki/Type-Definition-Listing
+
+https://github.com/malware-dev/MDK-SE/wiki/List-Of-Terminal-Properties-and-Actions
+
+https://github.com/malware-dev/MDK-SE/wiki/Sprite-Listing
 
 
