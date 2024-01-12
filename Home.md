@@ -200,6 +200,12 @@ A block can contain several screens (cockpit for example). some instructions req
 
 ### Performance
 
+The script is efficient enough to execute several scripts with the same programmable block. Certain actions are spread over several ticks to maintain maximum performance. 
+
+A script can be too complex to execute if it contains too many instructions. You can see the complexity level of a script from the programmable block, as shown in the following image: (This is the percentage of complexity)
+
+If the percentage is greater than 95%, your script will not be executed until the end.
+
 ### Link
 
 https://github.com/malware-dev/MDK-SE/wiki/Type-Definition-Listing
