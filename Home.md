@@ -8,6 +8,8 @@ You can easily create visuals on screens, add text, icons, progress bar, etc.
 
 The code is simple to write if you use notepad+ with syntax highlighting and snippets (see this section).
 
+![](https://github.com/Norax64/AVS-Advanced-Visual-Script/blob/main/Resources/Notepad%2BEx1.png)
+
 
 ## Script anatomy
 
