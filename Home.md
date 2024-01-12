@@ -11,91 +11,65 @@ The code is simple to write if you use notepad+ with syntax highlighting and sni
 
 ## Script anatomy
 
-The script starts with the following line: `EVS:"Script_Name":RunOption:Argument(s)`
+The script starts with the following line: `EVS:"Script_Name":RunOption:RefreshRate`
 
-You can defined the name, run option, and personnalized arguments.
+Your code must be placed in the 'public text' of a screen, not in the 'custom data'
 
-The script is composed of variables, instructions, functions and block data.
+You can defined the name, run option, and personnalized refresh rate.
 
-Script and screen options are available in "custom data" of block.
+The script is composed of variables, instructions, functions and block data collector.
 
 You can comment your code with "//"
 
 It is possible to create "routines" and call a routine at any time.
 
-### Options
-
-`UpdateSecond=second` Time in second to refresh script and screen (default: UpdateSecond=1)
-
-`MaxSpeed=num` Max ship speed (default: MaxSpeed=100)
-
-`BackgroundColor=R,G,B` Sreen background color (default: BackgroundColor=0,0,0)
-
-`DebugTextPanel=string` Name of a simple text panel to show debug infos of the script execution ([Console](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#console) instruction show info on debug screen)
-
-`ShowGrid=bool` Show a custom grid to help you to place elements on screen (default: ShowGrid=true)
-
-`GridType=ratio|pixel` If ShowGrid=true, draw a grid with pixel or ratio between 0 to 1 (default: GridType=ratio)
-
-`ShowViewport=bool` Show informations about screen viewport
-
-`ViewportPos=X,Y` Edit viewport position
-
-`ViewportSize=X,Y` Edit viewport size
-
-`ViewportMargin=X,Y` Add viewport margin
-
-### StartScript
-
-The script starts with the following line: `EVS:"Script_Name":RunOption:Arg1:Arg2:Arg3 etc`
-
 RunOption:
 
-`Start` Continuous execution based on execution frequency (see Options "UpdateSecond")
+`Start` Continuous execution based on execution frequency (RefreshRate in second)
 
-`Stop` The script will not be executed. You can force the execution of a script with an instruction
+`Stop` The script will not be executed. You can force the execution of a specific script with an instruction or directly from the programmable block
 
 `Once` The script will be executed only one time when pb script or world is reloaded
 
-    EVS:"FirstScript":Once
+    EVS:"FirstScript":Once:1
 
 ### ScriptArgument
 
-You can add many arguments to your script and call this script with instruction.
+Each script has a unique argument called 'arg'. This argument can be defined from an instruction or directly from the programmable block
 
 Important: You can define only one script per screen
 
 ex: Create first script
 
-    EVS:"MyFirstScript":Stop:MyArg
-    AddText(MyArg)
+    EVS:"MyFirstScript":Stop:0
+    AddText(arg)
 
-And the second script
+And the second script (on other screen)
 
-    EVS:"MySecondScript":Once
-    ProgramBlock.Run(Me,"MyFirstScript","Hello World !")
+    EVS:"MySecondScript":Once:0
+    Script.Run("MyFirstScript",arg="Hello world !")
     
-Here, the first script is stopped and the second script run the first script with the argument MyArg="Hello World !"
+Here, the first script is stopped and the second script run the first script with the argument "Hello World !"
 
 You can run the first script directly from the programmable block. Use this argument example in the terminal block: -run "FirstScript" "Hello World !"
 
 ### Routines
 
-You can create routine in the code
+You can create routine in the code and call this routine whenever you want
 
-    EVS:"Test":Once
+    EVS:"Test":Once:0
     CallRoutine("MyRout_1")
     
     ROUT:"MyRout_1"
-    console "run MyRout_1"
+    console "call MyRout_1"
     CallRoutine("MyRout_2")
     
     ROUT:"MyRout_2"
-    console "run MyRout_2"
+    console "call MyRout_2"
 
 Another more complex example
 
-    EVS:"Test":Once
+    EVS:"Test":Once:0
     for i=1 to 5 do CallRoutine("MyRout_1")
     
     ROUT:"MyRout_1"
@@ -105,6 +79,8 @@ Another more complex example
     console "i=" & i & " : j=" & j
 
 ### Variables
+
+You can create, modify and use variables in your script to simplify writing
 
 Variable have a scope : simple 'var' and pesistant 'pers'.
 
@@ -118,8 +94,6 @@ A variable must be declared before being used.
 
 There are predefined variables:
 
-Me : id of the current programmable block defined by Tag
-
 PixelX : the ratio value of 1 pixel (ex: Large screen 1024*512 pixel: 1 / 1024 = 0.0009765625)
 
 PixelY : the ratio value of 1 pixel (ex: Large screen 1024*512 pixel: 1 / 512 = 0.001953125)
@@ -128,16 +102,16 @@ PixelY : the ratio value of 1 pixel (ex: Large screen 1024*512 pixel: 1 / 512 = 
 
 You can use "&" to concat value.
 
-    EVS:"Test":Start
-    var myvar = 10
-    pers mypers = 0
+    EVS:"Test":Start:1
+    var _myvar = 10
+    pers _mypers = 0
     
-    myvar = Add(myvar,1)
-    mypers = Add(mypers,1)
-    console "var: " & myvar     // result on debug screen : var: 11
-    console "pers: " & mypers   // result on debug screen : pers: 1    pers: 2    pers: 3    ...
+    _myvar = Add(_myvar,1)
+    _mypers = Add(_mypers,1)
+    console "var: " & _myvar     // result on debug screen : var: 11
+    console "pers: " & _mypers   // result on debug screen : pers: 1    pers: 2    pers: 3    ...
 
-In this example, each time the script is executed, "myvar" is cleared/declared and incremented by 1, and will always display the value "11". "mypers" will increment by 1 each time the script is executed.
+In this example, each time the script is executed, "_myvar" is cleared/declared and incremented by 1, and will always display the value "11". "_mypers" will increment by 1 each time.
 
 ***
 
@@ -145,66 +119,67 @@ A variable can contain several values and form an array, with the separator ";".
 
 You can also assign a new value to one of the elements of the array "var[1]=50"
 
-    EVS:"Test":Once
-    var myvar=10;20;30
-    Console myvar       // 10;20;30
-    Console myvar[1]    // 10
-    Console myvar[3]    // 30
-    myvar[1]=50
-    console myvar[1]    // 50
+    EVS:"Test":Once:0
+    var _myvar=10;20;30
+    console _myvar       // 10 20 30
+    console _myvar[1]    // 10
+    console _myvar[3]    // 30
+    _myvar[1]=50
+    console _myvar[1]    // 50
 
 ***
 
-A variable can have distinct components and form a structure. You can access and modify the values of each component.
+A variable can have distinct components and form a structure. You can access and modify the values of each component. You can call each component with "var.index".
 
-`var MyVar=value1:value2:value3`
+`var _myvar=value1:value2:value3`
 
-    EVS:"Test":Once
-    var MyStruct="Paul":38
-    console MyStruct:1   // Paul
-    console MyStruct:2   // 38
+    EVS:"Test":Once:0
+    var _myStruct="Paul":38
+    console _myStruct.1   // Paul
+    console _myStruct.2   // 38
     // edit component
-    MyStruct:1=41
-    console MyStruct:1   // 41
+    _myStruct.1=41
+    console _myStruct.1   // 41
     
 Structures can be defined as an array with the ';' separator.
 
-    EVS:"Test":Once
-    var MyStruct="Paul":38;"Julien":12
-    console MyStruct[2]:1  // Julien
+    EVS:"Test":Once:0
+    var _myStruct="Paul":38;"Julien":12
+    console _myStruct[1.1]  // Paul
+    console _myStruct[2.1]  // Julien
+    console _myStruct[2.2]  // 12
 
 ### Getting started
 
 Create your first script with this code:
 
-    EVS:"Test":Once
+    EVS:"Test":Once:0
     // ====================
     // My first script
     // ====================
-    var hello="Hello World !"
+    var _txt="Hello World !"
     
     // add a border
-    AddFrame(pos=0.5:0.5,size=0.5:0.5,color=0:120:200)
+    AddFrame(pos=0.5:0.5,size=0.5:0.5,color=ColBlueFrame) // 'ColBlueFrame' is a predefined variable
     
     // add text
-    AddText(hello,pos=0.5:0.5,color=150:150:150)
+    AddText(_txt,pos=0.5:0.5,color=ColWhiteTxt) // 'ColWhiteTxt' is a predefined variable
     
 
 1. Place the code in public text of block's screen
-2. Change "content" TextAndImage to Script
-3. Add the Tag defined in the programmable block script to the name of the block (ex: LCD_1 [EVS])
-4. Recompile the programmable block
+2. Add the Tag defined in the programmable block script to the name of the block (ex: LCD_1 [EVS])
+3. Enjoy
 
-If you change the code (in Public Text) or options (in Custom Data), you need to recompile the programmable block.
+If you change the code in 'Public Text' during the execution, Changes will be applied automatically after a short period, without having to recompile the script.
 
 ### Programmable block argument
 
 You can pass parameters to the programmable block for the following reasons:
 
-1. run specific script with argument(s) ex: `-run "MyFirstScript" "Hello world !"`
+1. run specific script with argument ex: `-run "MyFirstScript" "Hello world !"`
 2. edit run option of a script ex: `-edit -option "MyfirstScript" "Once"`
-3. edit script argument(s) ex: `-edit -arg "MyFirstScript" "Hello baby :)"`
+3. edit script argument ex: `-edit -arg "MyFirstScript" "Hello baby"`
 4. edit return value of a script ex: `-edit -return "MyFirstScript" "value"`
-4. send command to other programmable block connected with antenna ex: `-send -run "MyFirstScript" "Hello world !"`
+5. send command to other programmable block connected with antenna ex: `-send -run "MyFirstScript" "Hello world !"`
 
 
