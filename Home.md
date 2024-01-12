@@ -23,6 +23,10 @@ You can comment your code with "//"
 
 It is possible to create "routines" and call a routine at any time.
 
+An important instruction allows you to debug your script during the execution in order to understand the sequential flow of the code and display the details of a possible error. Debugging should be set on another screen with this instruction: `SetDebug("BlockScreen",index=0)`
+
+It is recommended to always use debugging until your script is completely finished
+
 RunOption:
 
 `Start` Continuous execution based on execution frequency (RefreshRate in second)
@@ -58,6 +62,7 @@ You can run the first script directly from the programmable block. Use this argu
 You can create routine in the code and call this routine whenever you want
 
     EVS:"Test":Once:0
+    SetDebug("lcd_debug",index=0) // show degub info 
     CallRoutine("MyRout_1")
     
     ROUT:"MyRout_1"
@@ -138,8 +143,8 @@ A variable can have distinct components and form a structure. You can access and
     console _myStruct.1   // Paul
     console _myStruct.2   // 38
     // edit component
-    _myStruct.1=41
-    console _myStruct.1   // 41
+    _myStruct.2=41
+    console _myStruct.2   // 41
     
 Structures can be defined as an array with the ';' separator.
 
