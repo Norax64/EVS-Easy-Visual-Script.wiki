@@ -2,162 +2,162 @@
 
 An instruction execute a command
 
-## Console
-Show text on debug screen (you need to define a debug text panel in "CustomData")
+## StartDebug
+Shows detailed informations about script execution and code error. The screen must be different from the one containing the script.
 
-`Console string`
+`StartDebug("Tag",index=0)`
 
-```
-Console "My Text"
-```
+## StopDebug
+Stop debugging the script. You can define an analysis range.
 
-## Exit
+`StopDebug()`
+
+Ex:
+
+    EVS:"Script":Once:0
+    //
+    // code
+    // 
+    StartDebug("lcd_debug")
+    //
+    // code (with detailed infos)
+    // 
+    StopDebug()
+    //
+    // code
+    // 
+
+## console
+Show text on debug screen
+
+`console string`
+
+    console "My Text" // direct string
+    console _myvar    // variable
+    console Add(5,1)  // direct function
+
+## ShowGrid
+Display a grid on the screen to make it easier to create visuals. The values ​​displayed can be defined in pixels or ratio (between 0 and 1)
+
+`ShowGrid(pixel=false)`
+
+## stop
 Stop script execution
 
-`Exit`
+    stop
 
-## If
-
+## if
 Execute an instruction if the condition is true.
 
-`If <bool> then <instruction>`
+`if <bool> then <instruction>`
 
-```
-If Op(5 > 2) then Console "true"
-```
+    if Greater(5,2) then console "true"
 
-## For
-
+## for
 Repeat instruction.
 
-`For <inexname> from <startindex> to <endindex>  do <instruction>`
+`for variable=startindex to endindex do <instruction>`
 
-```
-For index from 1 to 10 do Console index    // 1 2 3 4 5 6 7 8 9 10
-For index from -1 to 10 do Console index   // -1 0 1 2 3 4 5 6 7 8 9 10
-```
+    for index=1 to 10 do console index    // 1 2 3 4 5 6 7 8 9 10
+    for index=-1 to 10 do console index   // -1 0 1 2 3 4 5 6 7 8 9 10
 
-## Jump
+## jump
+jump to specific label.
 
-Jump to specific label.
+`jump label:`
 
-`Jump label:`
+    jump next:
+    console "ignored"
+    next:
+    console "executed"
 
-```
-jump label:
-Console "ignored"
-label:
-Console "executed"
-```
+## storage
+Store a value that can be used by other scripts.
+
+`store <value>`
+
+    store _myvar     // variable
+    store 50         // direct value
+    store Equal(5,4) // direct function
+
+## CallRoutine
+Call the specific routine.
+
+`CallRoutine("Name")`
+
+## Script.Run
+Runs a specific script with or without arguments. The script must be defined in the same programmable block.
+
+`Script.Run("Name",arg=<value>)`
+
+    Script.Run("ThisScript",arg="Hello World !")
+
+## Script.EditArg
+Modify the value of the argument 'arg' of a script.
+
+`Script.EditArg("Name",<value>)`
+
+## Script.EditRun
+Modify the run option of a script.
+
+`Script.EditRun("Name",<option>)` Start | Stop | Once
 
 ## AddText
 
-Add text on screen.
+Add custom text on screen.
 
-`AddText(string,pos=struct,scale=num,font=string,align=alignment,color=struct)`
+`AddText("text",pos=0.5:0.5,scale=1.0,font="White",align=center,color=255:255:255)`
 
-`string` Custom text
-
-`pos=struct` Position on screen, in pixel or ratio between 0 to 1 (default: pos={X:0.5 Y:0.5})
-
-`scale=num` Scale size (default: scale=1.0)
-
-`font=string` FontId (default: font="White")
-
-`align=alignment` Text alignment left|right|center or l|r|c (default: align=center)
-
-`color=struct` color in R G B A (\Alpha is optionnal, 255 by default. default: color={R:255 G:255 B:255 A:255)
-
-```
-AddText("My text",pos={X:0.5 Y:0.5})
-AddText("My text",pos={X:0.1 Y:0.5},scale=1.5,font="Monospace",color={R:0 G:200 B:0})
-```
+    AddText("My text")
+    AddText("My text",pos=0.5:0.1,scale=1.5,font="Monospace",color=0:120:0)
 
 ## AddIcon
 
 Add texture on screen.
 
-`AddIcon string pos=X,Y size=X,Y orient=num align=c|l|r col1=R;G;B;A col2=R;G;B;A ratio=num preserveratio=bool`
+`AddIcon("name",pos=0.5:0.5,size=0.5:0.5,orient=0,align=center,color=255:255:255,preserveratio=false)`
 
-`string` Sprite name (see list of vanilla texture : [MDK-SE](https://github.com/malware-dev/MDK-SE/wiki/Sprite-Listing))
+`orient` Set orientation in degre 
 
-`pos=X;Y` Position on screen, in pixel or ratio between 0 to 1 (default: pos=0.5;0.5)
+`preserveratio=false` preserve texture ratio for large screen
 
-`size=X;Y` Sprite size, in pixel or ratio between 0 to 1 (default: size=0.5;0.5)
-
-`orient=num` orientation in degre (default: orient=0)
-
-`align` Sprite alignment left|right|center or l|r|c (default: align=center)
-
-`col1` Primary color in R;G;B;\A (\Alpha is optionnal, 255 by default. default: col1=255;255;255;255)
-
-`col2` Secondary color, if 'value' is used, in R;G;B;\A (default: col2=0;0;0;0) 
-
-`ratio` Ratio between 0 to 1 (Used with col1 and col2 to create gradient color)
-
-`preserveratio=bool` preserve texture ratio for large screen (default: false)
-
-```
-AddIcon "SquareSimple" pos=0.5;0.5 size=0.8;0.8
-AddIcon "IconEnergy" pos=0.5;0.5 size=64;64 col1=0;200;0 preserveratio=true
-```
+    AddIcon("SquareSimple",size=0.8:0.8)
+    AddIcon("IconEnergy",size=64:64,color=0:100:200,preserveratio=true)
 
 ## AddFrame
+Add a frame with a thickness of 1 pixel
 
-Add AVS_frame screen.
+`AddFrame(pos=0.5:0.5,size=0.5:0.5,align=center,color=255:255:255,background=true)`
 
-`AddFrame pos=X;Y size=X;Y align=c|l|r col1=R;G;B;A col2=R;G;B;A ratio=num`
+`background=true` Partially transparent background, based on the defined color
 
-`pos=X;Y` Position on screen, in pixel or ratio between 0 to 1 (default: pos=0.5;0.5)
-
-`size=X;Y` frame size, in pixel or ratio between 0 to 1 (default: size=0.5;0.5)
-
-`align` Frame alignment left|right|center or l|r|c (default: align=center)
-
-`col1` Primary color in R;G;B;\A (\Alpha is optionnal, 255 by default. default: col1=255;255;255;255)
-
-`col2` Secondary color, if 'value' is used, in R;G;B;\A (default: col2=0;0;0;0) 
-
-`ratio` Ratio between 0 to 1 (Used with col1 and col2 to create gradient color)
-
-```
-AddFrame pos=0.5;0.5 size=0.5;0.5 col1=0;100;220
-```
+    AddFrame(color=0:120:0)
 
 ## AddBar
+Add progress bar on screen. If size X is greater than size Y, the progress bar is horizontal (Otherwise vertical)
 
-Add progress bar on screen.
+`AddBar(pos=0.5:0.5,size=0.5:0.05,<ratio>,align=center,color=255:255:255,backcol:0:5:10,bordercol=0:0:0:0)`
 
-`AddBar pos=X;Y size=X;Y align=c|l|r gradient=bool tiles=num space=num col1=R;G;B;A col2=R;G;B;A ratio=num bordercol=R;G;B;A backcol=R;G;B;A`
+`<ratio>` Current position of the progreess bar (between 0 to 1)
 
-`pos=X;Y` Position on screen, in pixel or ratio between 0 to 1 (default: pos=0.5;0.5)
+`backcol` Add colored background
 
-`size=X;Y` Bar size, in pixel or ratio between 0 to 1 (default: size=0.5;0.5)
+`bordercol` Add colored border
 
-If sizeX is greater than sizeY, the progress bar is horizontal (Otherwise vertical)
+    AddBar(0.8)
+    AddBar(size=0.05:0.5,0.8,bordercol=0:100:200)
 
-`align` Bar alignment left|right|center or l|r|c (default: align=center)
+## AddGradBar
+Add progress bar on screen, with a color gradien.
 
-`gradient=bool` If true, the progress bar is a gradient color (you need col1 and col2), Otherwise simple (default: false)
+`AddBar(pos=0.5:0.5,size=0.5:0.05,<ratio>,align=center,tiles=50,space=0,col1=255:255:255,col2=255:255:255,col3=255:255:255,backcol:0:5:10,bordercol=0:0:0:0)`
 
-`tiles=num` Number of tiles if gradient is used (default: tiles=50)
+`tiles=50` Number of segments
 
-`space=num` White space (in pixel) between tiles (default: 0)
+`space=0` Space between each segment (in pixel)
 
-`col1` Primary color in R;G;B;\A (\Alpha is optionnal, 255 by default. default: col1=255;255;255;255)
-
-`col2` Secondary color in R;G;B;\A (default: col2=0;0;0;0) 
-
-`ratio` Ratio between 0 to 1
-
-`bordercol` Add colored border (default: bordercol=0;0;0;0) 
-
-`backcol` Add colored background(default: backcol=0;0;0;0) 
-
-```
-AddBar pos=0.5;0.5 size=0.5;0.05 col1=255;0;0 col2=0;255;0 value=0.5
-AddBar pos=0.5;0.5 size=0.5;0.05 gradient=true tiles=10 space=2 col1=255;0;0 col2=0;255;0 value=0.8 bordercol=0;100;220
-```
+    AddGradBar(1.0,col1=255:0:0,col2=80:80:0,col3=0:255:0,bordercol=0:100:2000)
+    AddGradBar(1.0,tiles=10,space=2,col1=255:0:0,col2=80:80:0,col3=0:255:0,bordercol=0:100:2000)
 
 ## AddGraph
 
