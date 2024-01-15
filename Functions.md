@@ -1,92 +1,131 @@
-## Math
-Perform a simple mathematical operation
+## Add
+Add two numbers
 
-`Math(num,operator,num)`
+`Add(num1,num2)`
 
-`operator` + - * /
+    Add(5,6) // 11
 
-```
-Math(5,+,4)
-Math(MyVar,/,2)
-```
+## Sub
+Subtract two numbers
 
-## Test
-Test two values, and return true or false
+`Sub(num1,num2`
 
-`Test(value,operator,value)`
+    Sub(5,2) // 3
 
-`operator` = <> > >= < <= && ||
+## Mult
+Multiply two numbers
 
-```
-Test(4,>,8) // return false
-Test(5,>,2) // return true
-Test(true,||,false) // return true
-Test("text1",=,"text2") // return false
-```
+`Mult(num1,num2`
 
-```
-var MyVar1=10
-var MyVar2=20
-Console Test(MyVar1,<,MyVar2) // result on debug screen : true
-```
+    Mult(5,2) // 10
+
+## Div
+Divide two numbers
+
+`Div(num1,num2`
+
+    Div(5,2) // 2.5
 
 ## All
-Test if all values meet a condition
+Test if all values meet a condition. Return True or False
 
-`All(values,operator,value)`
+`All(Array,operator,<value>` (operators: == != > >= < <=)
 
-`operator` = <> > >= < <=
-
-```
-var MyVar=5;4;7;3;6;10
-Console All(MyVar,<,15) // result on debug screen : true (All values are less than 15)
-```
+    All(_myArray,==,2)
 
 ## Any
-Test if one of several values meets a condition
+Test if one of several values meets a condition. Return True or False
 
-`Any(values,operator,value)`
+`Any(values,operator,value)` (operators: == != > >= < <=)
 
-`operator` = <> > >= < <=
+    Any(_myArray,==,2)
 
-```
-var MyVar=5;4;7;3;6;10
-Console Any(MyVar,=,15) // result on debug screen : false (No value equals 15)
-```
+## Equal
+Test if two values are equal
+
+`Equal(value1,value2)`
+
+## Unequal
+Test if two values are unequal
+
+`Unequal(value1,value2)`
+
+## Greater
+Test if the first number is greater than the second
+
+`Greater(value1,value2)`
+
+## GreaterEqual
+Test if the first number is greater or equal than the second
+
+`GreaterEqual(value1,value2)`
+
+## Less
+Test if the first number is less than the second
+
+`Less(value1,value2)`
+
+## LessEqual
+Test if the first number is less or equal than the second
+
+`LessEqual(value1,value2)`
 
 ## Round
 Round a number
 
-`Round(number,decimal)`
+`Round(number,dec=0)`
 
-`decimal` is optionnal
-
-```
-Round(5.378,2) // result : 5.38
-Round(5.5) // result : 6 
-```
-
-```
-var MyVar=7.367
-MyVar=Round(MyVar)
-Console MyVar // result on debug screen : 7
-```
+    Round(5.378,dec=2) // result : 5.38
+    Round(5.5)         // result : 6 
 
 ## Trunc
 Truncate a number
 
 `Trunc(number)`
 
-```
-Trunc(7.9) // result : 7
-```
+    Trunc(7.9) // result : 7
 
-## GetIf
-Test a condition and return the corresponding value
+## Op
+Perform a complex operation.
 
-`GetIf(bool,true_result,false_result)`
+`Op(expression)` (operators: == != < <= > >= && || % ^ + - * /)
 
-```
-var MyVar=Test(5,<,3)
-Console GetIf(MyVar,"it's true","it's false") // result on debug screen : it's false
-```
+    Op(5 + 2 * 2) // 9
+    Op(5 * (1 + 2)) // 15
+    Op((5 < 2) && (8 > 5)) // True
+    Op(True || False) // True
+    Op(True && False) // False
+
+## Replace
+Replace one or more characters.
+
+`Replace("CustomText","Old","New")`
+
+    Replace("MyText","My","") // Text
+
+## Split
+Splits a string into an array of strings separated by the split delimiters.
+
+`Split("CustomText","StringSplit",trim=true,empty=false)`
+
+`"StringSplit"` You can use '|' to specify multiple separators
+
+`trim=true` Remove white spaces at the start and end of each element
+
+`empty=false` Keep empty elements
+
+    Split("My example"," ") // My;example
+    Split("Output : 5.0Mw"," |:|Mw") // Output;5.0
+
+## Color
+Calculate a color based on a gradient. Commonly used for progress bars
+
+`Color(ratio,col1=255:255:255,col2=255:255:255,col3:0:0:0)`
+
+    Color(0.5,col1=255:0:0,col2=80:80:0,col3:0:255:0) // result: 80:80:0
+    Color(0.5,col1=255:0:0,col2=0:255:0) // result: 128:128:0
+
+## Script.Storage
+Gets the storage value of a script. When you set the storage with this instruction: [storage](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#storage)
+
+`Script.Storage("ScriptName")`
