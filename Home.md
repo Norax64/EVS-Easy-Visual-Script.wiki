@@ -29,7 +29,39 @@ An important instruction allows you to debug your script during the execution in
 
 It is recommended to always use debugging until your script is completely finished
 
-RunOption:
+## Parameters and separator
+
+Each function and instruction contains parameters separated by the character ",". Certain parameters are mandatory and must appear, others are optional and can be omitted. Optional parameters contain a default value if omitted.
+
+Ex: `Block.ApplyAction(blocks="","action",subgrid=false)`
+
+In this instruction, two parameters are optional `blocks=""` and `subgrid=false` with their default value if omitted. But `"action"` is mandatory.
+
+The position of parameters in an instruction does not matter, you can write `Block.ApplyAction(subgrid=false,blocks="","action")`. 
+On the other hand, regarding the mandatory parameters, the order is important because they have a search index. 
+
+Ex: `Block.SetProperty(blocks="","property",<value>,subgrid=false)`
+
+We cannot write `Block.SetProperty(blocks="",<value>,"property",subgrid=false)` because "property" have index 0 and <value> index 1.
+
+In most cases you cannot combine functions/instruction because they use the same separator ",". But in some cases it is possible. Here is a list of possible combinations:
+
+    if <function> then <instruction>
+    for i=<function> to <function> do <instruction>
+    console <function>
+    var _myvar = <function>
+    storage <function>
+    Op(<function> + <function> * <function>)
+
+A useful feature is the built-in conditional structure, You can test a value and apply a true or false result directly inside a function or an instruction with this format: <bool> ? <true> : <false>
+
+Ex:
+    var _myvar = Equal(5,6)
+    AddText(_myvar ? "It's true" : "It's false",pos=0.5:0.5,size=1.0)
+
+In this example, the text that appears on the screen is "It's false"
+
+## RunOption
 
 `Start` Continuous execution based on execution frequency (RefreshRate in second)
 
@@ -41,7 +73,7 @@ RunOption:
 
 ### ScriptArgument
 
-Each script has a unique argument called 'arg'. This argument can be defined from an instruction or directly from the programmable block
+Each script has an unique argument called 'arg'. This argument can be defined from an instruction or directly from the programmable block
 
 Important: You can define only one script per screen
 
@@ -187,6 +219,19 @@ The "*" character allows you to search for a component in the array
     SetDebug("lcd_debug",index=0)
     var _myStruct="Paul":38;"Julien":12
     if Any(_myStruct[*.2],==,12) console "True"
+
+### Storage
+
+Each script has an unique data that can contain a value and be retrieved by another script. Used to communicate data between scripts.
+
+Ex: first script:
+    EVS:"FirstScript":Once:0
+    storage "Hello"
+
+Second script:
+    EVS:"SecondScript":Start:1
+    var _storage = Script.Storage("FirstScript")
+    console _storage // result "Hello"
 
 ### Getting started
 
