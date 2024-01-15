@@ -10,7 +10,7 @@
     * [Screen.Write](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#screen.write) | [Screen.Clear](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#screen.Clear) | [Screen.AddImage](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#screen.addimage) | [Screen.RemoveImage](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#screen.removeimage)
     * [Block.ApplyAction](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#block.applyaction) | [Block.SetProperty](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#block.setproperty)
     * [Inventory.TransfertItem](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#inventory.transfertitem)
-    * [ProgramBlock.Run](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#programblock.run)
+    * [ProgramBlock.Run](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#programblockrun)
 
 * [Functions](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Functions)
     * [Math](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Functions#math)
