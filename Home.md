@@ -55,7 +55,7 @@ In most cases you cannot combine functions/instruction because they use the same
     Op(<function> + <function> * <function>)
 
 
-A useful feature is the built-in conditional structure, You can test a value and apply a true or false result directly inside a function or an instruction with this format: <bool> ? <true> : <false>
+A useful feature is the built-in conditional structure, You can test a value and apply a true or false result directly inside a function or an instruction with this format: bool ? True : False
 
 Ex:
     var _myvar = Equal(5,6)
