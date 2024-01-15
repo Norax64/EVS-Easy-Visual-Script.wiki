@@ -120,9 +120,9 @@ Splits a string into an array of strings separated by the split delimiters.
 ## Color
 Calculate a color based on a gradient. Commonly used for progress bars
 
-`Color(ratio,col1=255:255:255,col2=255:255:255,col3:0:0:0)`
+`Color(ratio,col1=255:255:255,col2=255:255:255,col3=0:0:0)`
 
-    Color(0.5,col1=255:0:0,col2=80:80:0,col3:0:255:0) // result: 80:80:0
+    Color(0.5,col1=255:0:0,col2=80:80:0,col3=0:255:0) // result: 80:80:0
     Color(0.5,col1=255:0:0,col2=0:255:0) // result: 128:128:0
 
 ## Script.Storage
