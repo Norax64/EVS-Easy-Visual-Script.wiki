@@ -234,6 +234,6 @@ Transfer items from one or more source containers to a target container. [Type D
 ## ProgramBlock.Run
 Execute programmable block. You cannot perform this action on the same block that executes this script
 
-    `ProgramBlock.Run(blocks="",arg=,subgrid=false)`
+`ProgramBlock.Run(blocks="",arg=,subgrid=false)`
 
     ProgramBlock.Run(blocks="AnotherPB",arg="Hello World !")
