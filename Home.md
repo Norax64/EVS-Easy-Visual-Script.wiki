@@ -10,6 +10,12 @@ The code is simple to write if you use notepad+ with syntax highlighting and sni
 
 ![](https://github.com/Norax64/AVS-Advanced-Visual-Script/blob/main/Resources/Notepad%2BEx1.png)
 
+## Before start
+
+1. I am French and do not have an excellent knowledge of the English language. I use Google translate most of the time. So, in advance, please forgive me for writing this guide if it is sometimes not always very clear.
+
+2. I am not an experienced programmer in the C# language. This project was difficult for me to do. It is therefore possible that certain bugs appear.
+I will try to resolve them as best I can.
 
 ## Script anatomy
 
@@ -33,7 +39,7 @@ It is recommended to always use debugging until your script is completely finish
 
 Each function and instruction contains parameters separated by the character ",". Certain parameters are mandatory and must appear, others are optional and can be omitted. Optional parameters contain a default value if omitted.
 
-Ex: `Block.ApplyAction(blocks="","action",subgrid=false)`
+Ex: `Block.ApplyAction(blocks="","action",subgrid=false)` or just `Block.ApplyAction("action")`
 
 In this instruction, two parameters are optional `blocks=""` and `subgrid=false` with their default value if omitted. But `"action"` is mandatory.
 
@@ -44,7 +50,24 @@ Ex: `Block.SetProperty(blocks="","property",<value>,subgrid=false)`
 
 We cannot write `Block.SetProperty(blocks="",<value>,"property",subgrid=false)` because "property" have index 0 and "value" index 1.
 
-In most cases you cannot combine functions/instruction because they use the same separator ",". But in some cases it is possible. Here is a list of possible combinations:
+Generally speaking, you will find most of the time the same parameters regarding the block search:
+
+`blocks=""` Represents part of the name of one or more blocks. If string is empty ("") or parrameter is omitted, the script searches for all blocks in the grid (if subgrid=false)
+
+`subgrid=false` if false, only blocks on the same grid, otherwise, all blocks of all connected grids.
+
+`format=true` if true, convert number to a string with formated value. (5000 -> 5.00 K)
+
+Ex: 
+
+    var _myvar = Battery.Stored() // 3.00 MW:3.00 MW:1:100%                 (1:Current 2:Max 3:Ratio 4:Percent)
+    var _myvar = Battery.Stored(format=false) // 3000000:3000000:1:100      (in W not MW)
+
+In most cases you cannot combine functions/instruction because they use the same separator ",".
+
+Ex: `var _myvar = Add(5,Sub(4,2))` Not working because "," is used by Add and Sub.
+
+But in some cases it is possible. Here is a list of possible combinations:
 
     if <function> then <instruction>
     for i=<function> to <function> do <instruction>
