@@ -163,26 +163,40 @@ Add progress bar on screen, with a color gradien.
 
 Add graphic on screen.
 
-`AddGraph pos=X;Y size=X;Y align=c|l|r histogram=bool space=num values=num[] col1=R;G;B;A bordercol=R;G;B;A`
+`AddGraph(pos=0.5:0.5,size=0.5:0.5,ArrayRatio,align=center,space=0,color=255:255:255,bordercol=0:100:200)`
 
-`pos=X;Y` Position on screen, in pixel or ratio between 0 to 1 (default: pos=0.5;0.5)
+`ArrayRatio` The number of points determines the thickness and period of the graph
 
-`size=X;Y` Bar size, in pixel or ratio between 0 to 1 (default: size=0.5;0.5)
+    var _values=0.1;0.2;0.4;0.1;0.8;0.6;0.9;0.7;0.1
+    AddGraph(pos=0.5:0.5,size=0.7:0.5,_values,color=0:50:100,bordercol=0:100:200)
 
-`align` Bar alignment left|right|center or l|r|c (default: align=center)
+## Screen.Write
+Write text on screen, the content of the screen is "Text and image". The defined screen must be different than the one containing the script.
 
-`histogram=bool` If true, the graphic is a histogram, Otherwise line (default: false)
+`Screen.Write(blocks="",index=0,"Custom Text",newline=true)`
 
-`space=num` White space (in pixel) between histogram (default: 0)
+`newline=true` Adds a newline character to the end of the text
 
-`values=num[]` array of values between 0 to 1. Ex: 0.1;0.2;0.4;0.1;0.8;0.6;0.9;0.7;0.1
+    Screen.Write(blocks="ThisScreen","Hello world !")
 
-`col1` Primary color in R;G;B;\A (\Alpha is optionnal, 255 by default. default: col1=255;255;255;255)
+## Screen.Clear
+Clear text on screen
 
-`bordercol` Add colored border (default: bordercol=0;0;0;0)  
+`Screen.Clear(blocks="",index=0)`
 
-```
-var _values=0.1;0.2;0.4;0.1;0.8;0.6;0.9;0.7;0.1
-AddGraph pos=0.5;0.5 size=0.7;0.5 values=_values col1=0;100;220 bordercol=0;100;220
-AddGraph pos=0.5;0.5 size=0.7;0.5 histogram=true space=4 values=_values col1=0;100;220 bordercol=0;100;220
-```
+    Screen.Clear(blocks="ThisScreen")
+
+## Screen.AddImage
+Add custom image on the screen
+
+`Screen.AddImage(blocks="",index=0,"ImageName")`
+
+    Screen.AddImage(blocks="ThisScreen",index=0,"NoEntry")
+
+## Screen.RemoveImage
+Remove an image from the screen
+
+`Screen.RemoveImage(blocks="",index=0,"ImageName")`
+
+    Screen.RemoveImage(blocks="ThisScreen",index=0,"NoEntry")
+
