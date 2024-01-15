@@ -58,6 +58,7 @@ In most cases you cannot combine functions/instruction because they use the same
 A useful feature is the built-in conditional structure, You can test a value and apply a true or false result directly inside a function or an instruction with this format: bool ? True : False
 
 Ex:
+
     var _myvar = Equal(5,6)
     AddText(_myvar ? "It's true" : "It's false",pos=0.5:0.5,size=1.0)
 
