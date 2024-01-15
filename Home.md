@@ -228,10 +228,12 @@ The "*" character allows you to search for a component in the array
 Each script has an unique data that can contain a value and be retrieved by another script. Used to communicate data between scripts.
 
 Ex: first script:
+
     EVS:"FirstScript":Once:0
     storage "Hello"
 
 Second script:
+
     EVS:"SecondScript":Start:1
     var _storage = Script.Storage("FirstScript")
     console _storage // result "Hello"
