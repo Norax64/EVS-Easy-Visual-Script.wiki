@@ -42,7 +42,7 @@ On the other hand, regarding the mandatory parameters, the order is important be
 
 Ex: `Block.SetProperty(blocks="","property",<value>,subgrid=false)`
 
-We cannot write `Block.SetProperty(blocks="",<value>,"property",subgrid=false)` because "property" have index 0 and <value> index 1.
+We cannot write `Block.SetProperty(blocks="",<value>,"property",subgrid=false)` because "property" have index 0 and "value" index 1.
 
 In most cases you cannot combine functions/instruction because they use the same separator ",". But in some cases it is possible. Here is a list of possible combinations:
 
