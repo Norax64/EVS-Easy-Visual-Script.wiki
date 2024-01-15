@@ -50,8 +50,10 @@ In most cases you cannot combine functions/instruction because they use the same
     for i=<function> to <function> do <instruction>
     console <function>
     var _myvar = <function>
+    var _myvar = <function> & <function> & <function>
     storage <function>
     Op(<function> + <function> * <function>)
+
 
 A useful feature is the built-in conditional structure, You can test a value and apply a true or false result directly inside a function or an instruction with this format: <bool> ? <true> : <false>
 
