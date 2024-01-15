@@ -1,7 +1,7 @@
 * [Home](https://github.com/Norax64/-AVS-Advanced-Visual-Script/wiki#avs-advanced-visual-script)
 
 * [Instructions](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions)
-    * [StartDebug](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#startdebug) | [StopDebug](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#stopdebug) | [console](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#console)
+    * [StartDebug](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#startdebug) [StopDebug](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#stopdebug) [console](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#console)
     * [stop](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#stop) | [jump](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#jump) | [storage](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#storage) | [call](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#call)
     * [if](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#if) | [for](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#for)
     * [ShowGrid](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#showgrid)
