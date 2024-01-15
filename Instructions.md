@@ -173,7 +173,7 @@ Add graphic on screen.
 ## Screen.Write
 Write text on screen, the content of the screen is "Text and image". The defined screen must be different than the one containing the script.
 
-`Screen.Write(blocks="",index=0,"Custom Text",newline=true)`
+`Screen.Write(blocks="",index=0,"Custom Text",newline=true,subgrid=false)`
 
 `newline=true` Adds a newline character to the end of the text
 
@@ -189,14 +189,51 @@ Clear text on screen
 ## Screen.AddImage
 Add custom image on the screen
 
-`Screen.AddImage(blocks="",index=0,"ImageName")`
+`Screen.AddImage(blocks="",index=0,"ImageName",subgrid=false)`
 
     Screen.AddImage(blocks="ThisScreen",index=0,"NoEntry")
 
 ## Screen.RemoveImage
 Remove an image from the screen
 
-`Screen.RemoveImage(blocks="",index=0,"ImageName")`
+`Screen.RemoveImage(blocks="",index=0,"ImageName",subgrid=false)`
 
     Screen.RemoveImage(blocks="ThisScreen",index=0,"NoEntry")
 
+## Block.ApplyAction
+Apply action on block. [List of Available Properties and Actions](https://github.com/malware-dev/MDK-SE/wiki/List-Of-Terminal-Properties-and-Actions)
+
+`Block.ApplyAction(blocks="","ActionName",subgrid=false)`
+
+    Block.ApplyAction(blocks="Battery","Recharge")
+
+## Block.SetProperty
+Edit a block property. [List of Available Properties and Actions](https://github.com/malware-dev/MDK-SE/wiki/List-Of-Terminal-Properties-and-Actions)
+
+`Block.SetProperty(blocks="","PropertyName",<value>,subgrid=false)`
+
+    Block.SetProperty(blocks="MyDoor","Open",true)
+
+## Inventory.transfertItem
+Transfer items from one or more source containers to a target container. [Type Definition Listing](https://github.com/malware-dev/MDK-SE/wiki/Type-Definition-Listing#components)
+
+`Inventory.TransfertItem(source="","destination",type="",subtype="",amount=0,ignore="",subgrid=false)`
+
+`type=""` TypeId (without 'MyObjectBuilder_') 
+
+`subtype=""` SubTypeId
+
+`ignore=""` Ignore tag: Filter blocks that do not contain the ignore tag
+
+    // transfert all iron ingot from "MyCargoA" to "MyCargoB"
+    Inventory.TransfertItem(source="MyCargoA","MyCargoB",type="Ingot",subtype="Iron")
+    
+    // transfert all components from all cargo to a cargo with "[Component]" in the name
+    Inventory.TransfertItem("[Component]",type="Component")
+
+## ProgramBlock.Run
+Execute programmable block. You cannot perform this action on the same block that executes this script
+
+    `ProgramBlock.Run(blocks="",arg=,subgrid=false)`
+
+    ProgramBlock.Run(blocks="AnotherPB",arg="Hello World !")
