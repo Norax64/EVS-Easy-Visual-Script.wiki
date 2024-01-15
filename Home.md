@@ -100,11 +100,31 @@ A variable must be declared before being used.
 
 ***
 
-There are predefined variables:
+There are predefined variables that you can use without declaring them
+
+Sprites : Get an array of all images available for [AddIcon](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#addicon) and [Screen.AddImage](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#screenaddimage) (include modded texture)
 
 PixelX : the ratio value of 1 pixel (ex: Large screen 1024*512 pixel: 1 / 1024 = 0.0009765625)
 
 PixelY : the ratio value of 1 pixel (ex: Large screen 1024*512 pixel: 1 / 512 = 0.001953125)
+
+ColWhiteTxt=100:100:100
+
+ColGreen=0:255:0
+
+ColGreenTxt=0:100:0
+
+ColRed=255:0:0
+
+ColRedTxt=100:0:0
+
+ColYellow=80:80:0
+
+ColYellowTxt=70:70:0
+
+ColBlueFrame=0:50:100
+
+ColBlueBack=0:5:10
 
 ***
 
@@ -161,6 +181,13 @@ Structures can be defined as an array with the ';' separator.
     console _myStruct[2.1]  // Julien
     console _myStruct[2.2]  // 12
 
+The "*" character allows you to search for a component in the array
+
+    EVS:"Test":Once:0
+    SetDebug("lcd_debug",index=0)
+    var _myStruct="Paul":38;"Julien":12
+    if Any(_myStruct[*.2],==,12) console "True"
+
 ### Getting started
 
 Create your first script with this code:
@@ -191,7 +218,7 @@ You can pass parameters to the programmable block for the following reasons:
 1. run specific script with argument ex: `-run "MyFirstScript" "Hello world !"`
 2. edit run option of a script ex: `-edit -option "MyfirstScript" "Once"`
 3. edit script argument ex: `-edit -arg "MyFirstScript" "Hello baby"`
-4. edit return value of a script ex: `-edit -return "MyFirstScript" "value"`
+4. get storage value of a script ex: `-get -storage "MyFirstScript"`
 5. send command to other programmable block connected with antenna ex: `-send -run "MyFirstScript" "Hello world !"`
 
 ### Important
@@ -202,9 +229,9 @@ A block can contain several screens (cockpit for example). some instructions req
 
 ### Performance
 
-The script is efficient enough to execute several scripts with the same programmable block. Certain actions are spread over several ticks to maintain maximum performance. 
+The script is efficient enough to execute several scripts with the same programmable block. Several actions are spread over several ticks to maintain maximum performance. 
 
-A script can be too complex to execute if it contains too many instructions. You can see the complexity level of a script from the programmable block, as shown in the following image: (This is the percentage of complexity)
+A script can be too complex to execute if it contains too many complex instructions. You can see the complexity level of a script from the programmable block, as shown in the following image: (This is the percentage of complexity)
 
 ![](https://github.com/Norax64/AVS-Advanced-Visual-Script/blob/main/Resources/PB_infos.png)
 
