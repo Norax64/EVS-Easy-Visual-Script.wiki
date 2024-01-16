@@ -94,7 +94,7 @@ A useful feature is the built-in conditional structure, You can test a value and
 
 Ex:
 
-    var _myvar = Equal(5,6)
+    var _myvar = Equal(5,6) // False
     AddText(_myvar ? "It's true" : "It's false",pos=0.5:0.5,size=1.0)
 
 In this example, the text that appears on the screen is "It's false"
@@ -150,9 +150,9 @@ You can create, modify and use variables in your script to simplify writing
 
 Variable have a scope : simple 'var' and pesistant 'pers'.
 
-the "var" are reset each time the script is executed.
+"var" are reset each time the script is executed.
 
-the "pers" keep the last assigned value and are reset if the script or world is reloaded.
+"pers" keep the last assigned value and are reset if the script or world is reloaded. 
 
 A variable must be declared before being used.
 
@@ -186,7 +186,7 @@ ColBlueBack=0:5:10
 
 ***
 
-You can use "&" to concat value.
+You can use "&" to concat values.
 
     EVS:"Test":Start:1
     SetDebug("lcd_debug",index=0)
@@ -206,7 +206,7 @@ A variable can contain several values and form an array, with the separator ";".
 
 You can also assign a new value to one of the elements of the array "var[1]=50"
 
-    EVS:"Test":Once:0
+    EVS:"Test":Once
     SetDebug("lcd_debug",index=0)
     var _myvar=10;20;30
     console _myvar       // 10 20 30
@@ -221,7 +221,7 @@ A variable can have distinct components and form a structure. You can access and
 
 `var _myvar=value1:value2:value3`
 
-    EVS:"Test":Once:0
+    EVS:"Test":Once
     SetDebug("lcd_debug",index=0)
     var _myStruct="Paul":38
     console _myStruct.1   // Paul
@@ -232,16 +232,16 @@ A variable can have distinct components and form a structure. You can access and
     
 Structures can be defined as an array with the ';' separator.
 
-    EVS:"Test":Once:0
+    EVS:"Test":Once
     SetDebug("lcd_debug",index=0)
     var _myStruct="Paul":38;"Julien":12
     console _myStruct[1.1]  // Paul
     console _myStruct[2.1]  // Julien
     console _myStruct[2.2]  // 12
 
-The "*" character allows you to search for a component in the array
+The "*" character allows you to search for all components base on an index in an array
 
-    EVS:"Test":Once:0
+    EVS:"Test":Once
     SetDebug("lcd_debug",index=0)
     var _myStruct="Paul":38;"Julien":12
     if Any(_myStruct[*.2],==,12) console "True"
@@ -252,7 +252,7 @@ Each script has an unique data that can contain a value and be retrieved by anot
 
 Ex: first script:
 
-    EVS:"FirstScript":Once:0
+    EVS:"FirstScript":Once
     storage "Hello"
 
 Second script:
@@ -265,7 +265,7 @@ Second script:
 
 Create your first script with this code:
 
-    EVS:"Test":Once:0
+    EVS:"Test":Once
     // ====================
     // My first script
     // ====================
@@ -286,13 +286,30 @@ If you change the code in 'Public Text' during the execution, Changes will be ap
 
 ### Programmable block argument
 
-You can pass parameters to the programmable block for the following reasons:
+You can pass parameters directly to the programmable block, from the control terminal or the cockpit toolbar:
 
-1. run specific script with argument ex: `-run "MyFirstScript" "Hello world !"`
-2. edit run option of a script ex: `-edit -option "MyfirstScript" "Once"`
-3. edit script argument ex: `-edit -arg "MyFirstScript" "Hello baby"`
-4. get storage value of a script ex: `-get -storage "MyFirstScript"`
-5. send command to other programmable block connected with antenna ex: `-send -run "MyFirstScript" "Hello world !"`
+`-run "MyFirstScript" "Hello world !"`      Run specific script with argument
+
+`-edit -option "MyfirstScript" "Once"`      Edit run option of a script
+
+`-edit -arg "MyFirstScript" "Hello baby"`   Edit script argument
+
+`-get -storage "MyFirstScript"`             Get storage value of a script
+
+
+These arguments can also be used with this instruction [ProgramBlock.Run](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#programblockrun) for other programmable blocks on the same grid or connected grids.
+
+You can also communicate with other programmable blocks if grids are connected with antennas. Use with "-igc":
+
+`-igc -run "MyFirstScript" "Hello world !"`
+
+`-igc -edit -option "MyfirstScript" "Once"`
+
+`-igc -edit -arg "MyFirstScript" "Hello baby"`
+
+`-igc -get -storage "MyFirstScript"`
+
+Warning: The name of a script is very important if you communicate with these commands. Ex: `-igc -run "MyScript"` If there are two programmable blocks with a script with the same name, both scripts will be executed !
 
 ### Important
 
@@ -309,6 +326,19 @@ A script can be too complex to execute if it contains too many complex instructi
 ![](https://github.com/Norax64/AVS-Advanced-Visual-Script/blob/main/Resources/PB_infos.png)
 
 If the percentage is greater than 95%, your script will not be executed until the end.
+
+### Notepad++
+
+I highly recommend using Notepad++ to write your scripts. I provide a UDL file to make the code more intuitive with specific colors. 
+I also use a plugin called "Snippets" which will give you a list of all instructions and functions. With this plugin, and a simple double click on an instruction, the code will be written with all the integrated parameters.
+
+How to instal UDL file : [Documentation](https://npp-user-manual.org/docs/user-defined-language-system/)
+How to instal plugin   : [Documentation](https://npp-user-manual.org/docs/plugins/)
+
+My files:
+
+***
+
 
 ### Link
 
