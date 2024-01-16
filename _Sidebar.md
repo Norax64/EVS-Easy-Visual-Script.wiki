@@ -23,6 +23,6 @@
     * [Script.Storage](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Functions#scriptstorage)
 
 * [BlockData](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/BlockData)
-    * [Grid](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Grid)
-    * [Block](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Block)
+    * [Airvent](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/airventinfos)
+    * [Battery](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/batteryinfos)
     * [Power](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Power)
