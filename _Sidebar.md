@@ -1,7 +1,7 @@
 * [Home](https://github.com/Norax64/-AVS-Advanced-Visual-Script/wiki#avs-advanced-visual-script)
     * [Script Anatomy](https://github.com/Norax64/-AVS-Advanced-Visual-Script/wiki#script-anatomy)
     * [Run option](https://github.com/Norax64/-AVS-Advanced-Visual-Script/wiki#run-option)
-    * [Parameters and separator](https://github.com/Norax64/-AVS-Advanced-Visual-Script/wiki#parameter-and-separator)
+    * [Parameters and separator](https://github.com/Norax64/-AVS-Advanced-Visual-Script/wiki#parameters-and-separator)
     * [Script armgument](https://github.com/Norax64/-AVS-Advanced-Visual-Script/wiki#script-argument)
     * [Routines](https://github.com/Norax64/-AVS-Advanced-Visual-Script/wiki#routines)
     * [Variables](https://github.com/Norax64/-AVS-Advanced-Visual-Script/wiki#variables)
