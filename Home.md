@@ -35,6 +35,23 @@ An important instruction allows you to debug your script during the execution in
 
 It is recommended to always use debugging until your script is completely finished
 
+## Script options
+
+When you load the script into the programmable block, some options can be modified for your personal use.
+
+`TAG` default '[EVS]' Tag to apply to the name of the blocks containing your scripts
+
+`MaxShipSpeedSmall` If you use a mod that change the default max ship speed (small grid).
+
+`MaxShipSpeedLarge` If you use a mod that change the default max ship speed (large grid).
+
+`Items` Here you can change the name of the items to translate them into your language, you can also change the default icon (For example if you install a mode like ColorFullIcon). you can add modded item at the end of the list.
+
+     Typeid, Subtypeid, display name, custom icon
+
+`new Item("Ore", "Cobalt", "Cobalt Ore", "")` (Remove "MyObjectBuilder_" in Typeid)
+
+
 ## Run option
 
 `Start` Continuous execution based on execution frequency (RefreshRate in second)
