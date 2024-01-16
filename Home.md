@@ -21,9 +21,9 @@ I will try to resolve them as best I can.
 
 The script starts with the following line: `EVS:"Script_Name":RunOption:RefreshRate`
 
-Your code must be placed in the 'public text' of a screen, not in the 'custom data'
+Your code must be placed in the 'public text' of a screen, not in the 'custom data', you can define only one script per screen
 
-You can defined the name, run option, and personnalized refresh rate.
+You can defined the name, run option, and personnalized refresh rate (only for RunOption = Start).
 
 The script is composed of variables, instructions, functions and block data collector.
 
@@ -35,6 +35,17 @@ An important instruction allows you to debug your script during the execution in
 
 It is recommended to always use debugging until your script is completely finished
 
+## RunOption
+
+`Start` Continuous execution based on execution frequency (RefreshRate in second)
+
+`Stop` The script will not be executed. You can force the execution of a specific script with an instruction or directly from the programmable block
+
+`Once` The script will be executed only one time when pb script or world is reloaded
+
+    EVS:"FirstScript":Once
+    EVS:"FirstScript":Start:1 // runned every 1 second
+
 ## Parameters and separator
 
 Each function and instruction contains parameters separated by the character ",". Certain parameters are mandatory and must appear, others are optional and can be omitted. Optional parameters contain a default value if omitted.
@@ -43,7 +54,8 @@ Ex: `Block.ApplyAction(blocks="","action",subgrid=false)` or just `Block.ApplyAc
 
 In this instruction, two parameters are optional `blocks=""` and `subgrid=false` with their default value if omitted. But `"action"` is mandatory.
 
-The position of parameters in an instruction does not matter, you can write `Block.ApplyAction(subgrid=false,blocks="","action")`. 
+The position of parameters does not matter, you can write `Block.ApplyAction(subgrid=false,blocks="","action")`
+
 On the other hand, regarding the mandatory parameters, the order is important because they have a search index. 
 
 Ex: `Block.SetProperty(blocks="","property",<value>,subgrid=false)`
@@ -52,9 +64,9 @@ We cannot write `Block.SetProperty(blocks="",<value>,"property",subgrid=false)` 
 
 Generally speaking, you will find most of the time the same parameters regarding the block search:
 
-`blocks=""` Represents part of the name of one or more blocks. If string is empty ("") or parrameter is omitted, the script searches for all blocks in the grid (if subgrid=false)
+`blocks=""` Represents part of the name of one or more blocks. If string is empty ("") or parameter is omitted, the script searches for all blocks in the grid (if subgrid=false). But remember: "Battery 1" "Battery 11" -> If blocks="Battery 1" : The result returns these two blocks.
 
-`subgrid=false` if false, only blocks on the same grid, otherwise, all blocks of all connected grids.
+`subgrid=false` if false, only blocks on the same grid, otherwise, include all connected grids.
 
 `format=true` if true, convert number to a string with formated value. (5000 -> 5.00 K)
 
@@ -87,30 +99,18 @@ Ex:
 
 In this example, the text that appears on the screen is "It's false"
 
-## RunOption
-
-`Start` Continuous execution based on execution frequency (RefreshRate in second)
-
-`Stop` The script will not be executed. You can force the execution of a specific script with an instruction or directly from the programmable block
-
-`Once` The script will be executed only one time when pb script or world is reloaded
-
-    EVS:"FirstScript":Once:1
-
-### ScriptArgument
+### Script Argument
 
 Each script has an unique argument called 'arg'. This argument can be defined from an instruction or directly from the programmable block
 
-Important: You can define only one script per screen
-
 ex: Create first script
 
-    EVS:"MyFirstScript":Stop:0
+    EVS:"MyFirstScript":Stop
     AddText(arg)
 
 And the second script (on other screen)
 
-    EVS:"MySecondScript":Once:0
+    EVS:"MySecondScript":Once
     Script.Run("MyFirstScript",arg="Hello world !")
     
 Here, the first script is stopped and the second script run the first script with the argument "Hello World !"
@@ -119,10 +119,10 @@ You can run the first script directly from the programmable block. Use this argu
 
 ### Routines
 
-You can create routine in the code and call this routine whenever you want
+You can create routines in the code and call a routine whenever you want. Routines are interresisting if you have to repeat a piece of code several times.
 
-    EVS:"Test":Once:0
-    SetDebug("lcd_debug",index=0) // show degub info on a the screen called 'lcd_debug' with the index 0
+    EVS:"Test":Once
+    SetDebug("lcd_debug",index=0) // show degub info on a screen called 'lcd_debug' with the index 0
     CallRoutine("MyRout_1")
     
     ROUT:"MyRout_1"
@@ -132,9 +132,9 @@ You can create routine in the code and call this routine whenever you want
     ROUT:"MyRout_2"
     console "call MyRout_2"
 
-Another more complex example
+Another more complex example:
 
-    EVS:"Test":Once:0
+    EVS:"Test":Once
     SetDebug("lcd_debug",index=0)
     for i=1 to 5 do CallRoutine("MyRout_1")
     
