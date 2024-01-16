@@ -1,7 +1,5 @@
 # Instructions
 
-An instruction execute a command
-
 ## StartDebug
 Shows detailed informations about script execution and code error. The screen must be different from the one containing the script.
 
