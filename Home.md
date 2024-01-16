@@ -35,7 +35,7 @@ An important instruction allows you to debug your script during the execution in
 
 It is recommended to always use debugging until your script is completely finished
 
-## RunOption
+## Run option
 
 `Start` Continuous execution based on execution frequency (RefreshRate in second)
 
@@ -123,11 +123,11 @@ You can create routines in the code and call a routine whenever you want. Routin
 
     EVS:"Test":Once
     SetDebug("lcd_debug",index=0) // show degub info on a screen called 'lcd_debug' with the index 0
-    CallRoutine("MyRout_1")
+    call "MyRout_1"
     
     ROUT:"MyRout_1"
     console "call MyRout_1"
-    CallRoutine("MyRout_2")
+    call "MyRout_2"
     
     ROUT:"MyRout_2"
     console "call MyRout_2"
@@ -136,10 +136,10 @@ Another more complex example:
 
     EVS:"Test":Once
     SetDebug("lcd_debug",index=0)
-    for i=1 to 5 do CallRoutine("MyRout_1")
+    for i=1 to 5 do call "MyRout_1"
     
     ROUT:"MyRout_1"
-    for j=1 to 5 do CallRoutine("MyRout_2")
+    for j=1 to 5 do call "MyRout_2"
     
     ROUT:"MyRout_2"
     console "i=" & i & " : j=" & j
