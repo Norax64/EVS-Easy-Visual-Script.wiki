@@ -13,12 +13,12 @@
     * [ProgramBlock.Run](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#programblockrun)
 
 * [Functions](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Functions)
-    * [Add](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Functions#add) | [Sub](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Functions#sub) | [Mult](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Functions#mult) | [Div](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Functions#div)
-    * [All](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Functions#all) | [Any](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Functions#any)
-    * [Equal](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Functions#equal) | [Unequal](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Functions#unequal) | [Greater](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Functions#greater) | [GreaterEqual](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Functions#greaterequal) | [Less](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Functions#less) | [LessEqual](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Functions#lessequal)
-    * [Round](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Functions#round) | [Trunc](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Functions#trunc)
+    * [Add](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Functions#add) [Sub](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Functions#sub) [Mult](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Functions#mult) [Div](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Functions#div)
+    * [All](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Functions#all) [Any](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Functions#any)
+    * [Equal](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Functions#equal) [Unequal](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Functions#unequal) [Greater](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Functions#greater) [GreaterEqual](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Functions#greaterequal) [Less](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Functions#less) [LessEqual](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Functions#lessequal)
+    * [Round](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Functions#round) [Trunc](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Functions#trunc)
     * [Op](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Functions#op)
-    * [Replace](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Functions#replace) | [Split](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Functions#split)
+    * [Replace](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Functions#replace) [Split](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Functions#split)
     * [Color](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Functions#color)
     * [Script.Storage](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Functions#scriptstorage)
 
