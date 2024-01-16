@@ -78,10 +78,10 @@ Store a value that can be used by other scripts.
     store 50         // direct value
     store Equal(5,4) // direct function
 
-## CallRoutine
+## call
 Call the specific routine.
 
-`CallRoutine("Name")`
+`call "Name"`
 
 ## Script.Run
 Runs a specific script with or without arguments. The script must be defined in the same programmable block.
