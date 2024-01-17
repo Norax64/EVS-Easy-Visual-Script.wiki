@@ -116,7 +116,7 @@ Ex:
 
 In this example, the text that appears on the screen is "It's false"
 
-### Script Argument
+## Script Argument
 
 Each script has an unique argument called 'arg'. This argument can be defined from an instruction or directly from the programmable block
 
@@ -134,7 +134,7 @@ Here, the first script is stopped and the second script run the first script wit
 
 You can run the first script directly from the programmable block. Use this argument example in the terminal block: -run "FirstScript" "Hello World !"
 
-### Routines
+## Routines
 
 You can create routines in the code and call a routine whenever you want. Routines are interresisting if you have to repeat a piece of code several times.
 
@@ -161,7 +161,7 @@ Another more complex example:
     ROUT:"MyRout_2"
     console "i=" & i & " : j=" & j
 
-### Variables
+## Variables
 
 You can create, modify and use variables in your script to simplify writing
 
@@ -263,7 +263,7 @@ The "*" character allows you to search for all components base on an index in an
     var _myStruct="Paul":38;"Julien":12
     if Any(_myStruct[*.2],==,12) console "True"
 
-### Storage
+## Storage
 
 Each script has unique data that can contain a value that will be saved after leaving the game and retrieved the next time the game is launched. Called "storage". You can manipulate this data like a classic variable
 
@@ -275,7 +275,7 @@ Each script has unique data that can contain a value that will be saved after le
     storage = Add(storage,1)               // Increment storage value
     // Now reload your game
 
-### Getting started
+## Getting started
 
 Create your first script with this code:
 
@@ -298,7 +298,7 @@ Create your first script with this code:
 
 If you change the code in 'Public Text' during the execution, Changes will be applied automatically after a short period, without having to recompile the script.
 
-### Programmable block argument
+## Programmable block argument
 
 You can pass parameters directly to the programmable block, from the control terminal or the cockpit toolbar:
 
@@ -322,7 +322,7 @@ The script is case sensitive, so for example AddText is not equal addtext.
 
 A block can contain several screens (cockpit for example). some instructions require to define the block name and the screen index. If there are several screens, the first starts at index 0, the second at index 1 etc.
 
-### Performance
+## Performance
 
 The script is efficient enough to execute several scripts with the same programmable block. Several actions are spread over several ticks to maintain maximum performance. 
 
@@ -346,7 +346,7 @@ My files:
 ***
 
 
-### Link
+## Link
 
 https://github.com/malware-dev/MDK-SE/wiki/Type-Definition-Listing
 
