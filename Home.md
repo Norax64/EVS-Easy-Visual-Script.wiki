@@ -176,7 +176,88 @@ Variable have a scope : simple 'var' and pesistant 'pers'.
 
 "pers" keep the last assigned value and are reset if the script or world is reloaded. 
 
-A variable must be declared before being used.
+A variable must be declared before being used, like this: 
+
+    var _myvar1       // create variable with empty value (or empty string : var _myvar = "")
+    var _myvar2 = 50  // create variable with value equal 50
+    pers _myvar3 = 0  // create persistant with value equal 0
+
+***
+
+There are 3 types of variables : string, number and id
+
+`string` Ex: "My string" : Represent text enclosed in quotation marks
+
+`num` Ex: 50 or 10.2 or 0.589785 etc. Just numbers 
+
+`id` Ex: 152546857452156985 : Represent the unique identification of a block. Got with this instruction [Block.GetList](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/BlockData#blockgetlist)
+
+Variables can be defined as array, structure or structure array (See below)
+
+***
+
+You can use "&" to concat values.
+
+    EVS:"Test":Start:1
+    SetDebug("lcd_debug",index=0)
+    var _myvar = 10
+    pers _mypers = 0
+    
+    _myvar = Add(_myvar,1)
+    _mypers = Add(_mypers,1)
+    console "var: " & _myvar     // result on debug screen : var: 11
+    console "pers: " & _mypers   // result on debug screen : pers: 1    pers: 2    pers: 3    ...
+
+In this example, each time the script is executed, "_myvar" is cleared/declared and incremented by 1, and will always display the value "11". "_mypers" will increment by 1 each time.
+
+***
+
+A variable can contain several values and form an array, with the separator ";". You can call each value with `variable[index]`
+
+You can also assign a new value to one of the elements of the array `var[1]=50`
+
+    EVS:"Test":Once
+    SetDebug("lcd_debug",index=0)
+    var _myvar=10;20;30
+    console _myvar       // 10 20 30
+    console _myvar[1]    // 10
+    console _myvar[3]    // 30
+    _myvar[1]=50
+    console _myvar[1]    // 50
+
+***
+
+A variable can have distinct components and form a structure, with the separator ":". You can access and modify the values of each component. You can call each component with `var.index`
+
+    EVS:"Test":Once
+    SetDebug("lcd_debug",index=0)
+    // create structure
+    var _myStruct="Paul":38
+    console _myStruct.1   // Paul
+    console _myStruct.2   // 38
+    // edit component
+    _myStruct.2=41
+    console _myStruct.2   // 41
+
+***
+
+Structures can be defined as an array with the ';' separator.
+
+    EVS:"Test":Once
+    SetDebug("lcd_debug",index=0)
+    var _myStruct="Paul":38;"Julien":12
+    console _myStruct[1.1]  // Paul
+    console _myStruct[2.1]  // Julien
+    console _myStruct[2.2]  // 12
+
+***
+
+The "*" character allows you to search for all components base on an index in an array
+
+    EVS:"Test":Once
+    SetDebug("lcd_debug",index=0)
+    var _myStruct="Paul":38;"Julien":12
+    if Any(_myStruct[*.2],==,12) console "True"
 
 ***
 
@@ -205,72 +286,6 @@ ColYellowTxt=70:70:0
 ColBlueFrame=0:50:100
 
 ColBlueBack=0:5:10
-
-***
-
-You can use "&" to concat values.
-
-    EVS:"Test":Start:1
-    SetDebug("lcd_debug",index=0)
-    var _myvar = 10
-    pers _mypers = 0
-    
-    _myvar = Add(_myvar,1)
-    _mypers = Add(_mypers,1)
-    console "var: " & _myvar     // result on debug screen : var: 11
-    console "pers: " & _mypers   // result on debug screen : pers: 1    pers: 2    pers: 3    ...
-
-In this example, each time the script is executed, "_myvar" is cleared/declared and incremented by 1, and will always display the value "11". "_mypers" will increment by 1 each time.
-
-***
-
-A variable can contain several values and form an array, with the separator ";". You can call each value with "var[index]".
-
-You can also assign a new value to one of the elements of the array "var[1]=50"
-
-    EVS:"Test":Once
-    SetDebug("lcd_debug",index=0)
-    var _myvar=10;20;30
-    console _myvar       // 10 20 30
-    console _myvar[1]    // 10
-    console _myvar[3]    // 30
-    _myvar[1]=50
-    console _myvar[1]    // 50
-
-***
-
-A variable can have distinct components and form a structure. You can access and modify the values of each component. You can call each component with "var.index".
-
-`var _myvar=value1:value2:value3`
-
-    EVS:"Test":Once
-    SetDebug("lcd_debug",index=0)
-    var _myStruct="Paul":38
-    console _myStruct.1   // Paul
-    console _myStruct.2   // 38
-    // edit component
-    _myStruct.2=41
-    console _myStruct.2   // 41
-
-***
-
-Structures can be defined as an array with the ';' separator.
-
-    EVS:"Test":Once
-    SetDebug("lcd_debug",index=0)
-    var _myStruct="Paul":38;"Julien":12
-    console _myStruct[1.1]  // Paul
-    console _myStruct[2.1]  // Julien
-    console _myStruct[2.2]  // 12
-
-***
-
-The "*" character allows you to search for all components base on an index in an array
-
-    EVS:"Test":Once
-    SetDebug("lcd_debug",index=0)
-    var _myStruct="Paul":38;"Julien":12
-    if Any(_myStruct[*.2],==,12) console "True"
 
 ## Storage
 
