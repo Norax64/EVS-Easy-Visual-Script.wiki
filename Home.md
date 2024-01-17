@@ -265,18 +265,15 @@ The "*" character allows you to search for all components base on an index in an
 
 ### Storage
 
-Each script has an unique data that can contain a value and be retrieved by another script. Used to communicate data between scripts.
+Each script has unique data that can contain a value that will be saved after leaving the game and retrieved the next time the game is launched. Called "storage". You can manipulate this data like a classic variable
 
-Ex: first script:
+`storage value`
 
-    EVS:"FirstScript":Once
-    storage "Hello"
-
-Second script:
-
-    EVS:"SecondScript":Start:1
-    var _storage = Script.Storage("FirstScript")
-    console _storage // result "Hello"
+    EVS:"MyScript":Once
+    if Unequal(storage,0) then storage = 0 // Set storage value to 0 for the first use
+    AddText("storage: " & storage)         // Show storage value
+    storage = Add(storage,1)               // Increment storage value
+    // Now reload your game
 
 ### Getting started
 
