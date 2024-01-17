@@ -270,7 +270,7 @@ Each script has unique data that can contain a value that will be saved after le
 `storage value`
 
     EVS:"MyScript":Once
-    if Unequal(storage,0) then storage = 0 // Set storage value to 0 for the first use
+    if Equal(storage,"") then storage = 0  // Set storage value to 0 for the first use
     AddText("storage: " & storage)         // Show storage value
     storage = Add(storage,1)               // Increment storage value
     // Now reload your game
