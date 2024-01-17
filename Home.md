@@ -305,28 +305,19 @@ If you change the code in 'Public Text' during the execution, Changes will be ap
 
 You can pass parameters directly to the programmable block, from the control terminal or the cockpit toolbar:
 
-`-run "MyFirstScript" "Hello world !"`      Run specific script with argument
+`-run "MyFirstScript" "Hello world !"`      Run specific script with or without argument
 
 `-edit -option "MyfirstScript" "Once"`      Edit run option of a script
 
 `-edit -arg "MyFirstScript" "Hello baby"`   Edit script argument
 
-`-get -storage "MyFirstScript"`             Get storage value of a script
-
-
 These arguments can also be used with this instruction [ProgramBlock.Run](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#programblockrun) for other programmable blocks on the same grid or connected grids.
 
-You can also communicate with other programmable blocks if grids are connected with antennas. Use with "-igc":
+You can also communicate with other programmable blocks if grids are connected with antennas or any type of connection, just add "-igc" to one of these commands.
 
-`-igc -run "MyFirstScript" "Hello world !"`
+Ex: `-igc -run "MyFirstScript" "Hello world !"`
 
-`-igc -edit -option "MyfirstScript" "Once"`
-
-`-igc -edit -arg "MyFirstScript" "Hello baby"`
-
-`-igc -get -storage "MyFirstScript"`
-
-Warning: The name of a script is very important if you communicate with these commands. Ex: `-igc -run "MyScript"` If there are two programmable blocks with a script with the same name, both scripts will be executed !
+Warning: The name of a script is very important if you communicate with these commands. If there are two programmable blocks with a script with the same name, the action will be performed on both scripts if you use "-igc" !
 
 ### Important
 
