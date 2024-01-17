@@ -33,7 +33,6 @@
     * [Op](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Functions#op)
     * [Replace](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Functions#replace) [Split](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Functions#split)
     * [Color](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Functions#color)
-    * [Script.Storage](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Functions#scriptstorage)
 
 * [BlockData](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/BlockData)
     * [Airvent](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/BlockData#airventinfos)
