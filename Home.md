@@ -336,11 +336,11 @@ These arguments can also be used with this instruction [ProgramBlock.Run](https:
 
 ***
 
-You can also communicate with other programmable blocks if grids are connected with antennas or any type of connection, just add "-igc" to one of these commands.
+You can also communicate with other programmable blocks if grids are connected with antennas or any type of connection, just add "-igc" to one of these commands. (IGC: Inter Grid Communication) 
 
-Ex: `-igc -run "MyFirstScript" "Hello world !"`
+Ex: `-igc -run "MyFirstScript"` Send command to all pb blocks to execute the script called "MyFirstScript"
 
-Warning: The name of a script is very important if you communicate with these commands. If there are two programmable blocks with a script with the same name, the action will be performed on both scripts if you use "-igc" !
+Warning: The name of a script is very important if you communicate with -igc. If there are two programmable blocks with a script with the same name, the action will be performed on both scripts !
 
 ### Important
 
