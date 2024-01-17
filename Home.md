@@ -79,6 +79,8 @@ Ex: `Block.SetProperty(blocks="","property",<value>,subgrid=false)`
 
 We cannot write `Block.SetProperty(blocks="",<value>,"property",subgrid=false)` because "property" have index 0 and "value" index 1.
 
+***
+
 Generally speaking, you will find most of the time the same parameters regarding the block search:
 
 `blocks=""` Represents part of the name of one or more blocks. If string is empty ("") or parameter is omitted, the script searches for all blocks in the grid (if subgrid=false). But remember: "Battery 1" "Battery 11" -> If blocks="Battery 1" : The result returns these two blocks.
@@ -91,6 +93,8 @@ Ex:
 
     var _myvar = Battery.Stored() // 3.00 MW:3.00 MW:1:100%                 (1:Current 2:Max 3:Ratio 4:Percent)
     var _myvar = Battery.Stored(format=false) // 3000000:3000000:1:100      (in W not MW)
+
+***
 
 In most cases you cannot combine functions/instruction because they use the same separator ",".
 
@@ -106,6 +110,7 @@ But in some cases it is possible. Here is a list of possible combinations:
     storage <function>
     Op(<function> + <function> * <function>)
 
+***
 
 A useful feature is the built-in conditional structure, You can test a value and apply a true or false result directly inside a function or an instruction with this format: bool ? True : False
 
@@ -246,7 +251,9 @@ A variable can have distinct components and form a structure. You can access and
     // edit component
     _myStruct.2=41
     console _myStruct.2   // 41
-    
+
+***
+
 Structures can be defined as an array with the ';' separator.
 
     EVS:"Test":Once
@@ -255,6 +262,8 @@ Structures can be defined as an array with the ';' separator.
     console _myStruct[1.1]  // Paul
     console _myStruct[2.1]  // Julien
     console _myStruct[2.2]  // 12
+
+***
 
 The "*" character allows you to search for all components base on an index in an array
 
@@ -309,6 +318,8 @@ You can pass parameters directly to the programmable block, from the control ter
 `-edit -arg "MyFirstScript" "Hello baby"`   Edit script argument
 
 These arguments can also be used with this instruction [ProgramBlock.Run](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#programblockrun) for other programmable blocks on the same grid or connected grids.
+
+***
 
 You can also communicate with other programmable blocks if grids are connected with antennas or any type of connection, just add "-igc" to one of these commands.
 
