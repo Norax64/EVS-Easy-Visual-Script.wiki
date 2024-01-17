@@ -124,8 +124,3 @@ Calculate a color based on a gradient. Commonly used for progress bars
 
     Color(0.5,col1=255:0:0,col2=80:80:0,col3=0:255:0) // result: 80:80:0
     Color(0.5,col1=255:0:0,col2=0:255:0) // result: 128:128:0
-
-## Script.Storage
-Gets the storage value of a script. When you set the storage with this instruction: [storage](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#storage)
-
-`Script.Storage("ScriptName")`
