@@ -86,19 +86,25 @@ Call the specific routine.
 ## Script.Run
 Runs a specific script with or without arguments. The script must be defined in the same programmable block.
 
-`Script.Run("Name",arg=<value>)`
+`Script.Run("Name",arg=<value>,igc=false)`
+
+`igc=false` If true, indicates that the command must be sent to all programmable blocks connected with antenna
 
     Script.Run("ThisScript",arg="Hello World !")
 
 ## Script.EditArg
 Modify the value of the argument 'arg' of a script.
 
-`Script.EditArg("Name",<value>)`
+`Script.EditArg("Name",<value>,igc=false)`
 
-## Script.EditRun
+`igc=false` If true, indicates that the command must be sent to all programmable blocks connected with antenna
+
+## Script.EditOption
 Modify the run option of a script.
 
-`Script.EditRun("Name",<option>)` Start | Stop | Once
+`Script.EditOption("Name",<option>,igc=false)` Start | Stop | Once
+
+`igc=false` If true, indicates that the command must be sent to all programmable blocks connected with antenna
 
 ## AddText
 
