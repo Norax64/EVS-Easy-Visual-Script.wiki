@@ -70,7 +70,7 @@ jump to specific label.
     console "executed"
 
 ## storage
-Store a value that can be used by other scripts.
+Store a value that can be recovered during the next game session
 
 `store <value>`
 
@@ -84,7 +84,7 @@ Call the specific routine.
 `call "Name"`
 
 ## Script.Run
-Runs a specific script with or without arguments. The script must be defined in the same programmable block.
+Runs a specific script with or without arguments.
 
 `Script.Run("Name",arg=<value>,igc=false)`
 
@@ -238,6 +238,6 @@ Transfer items from one or more source containers to a target container. [Type D
 ## ProgramBlock.Run
 Execute programmable block. You cannot perform this action on the same block that executes this script
 
-`ProgramBlock.Run(blocks="",arg=,subgrid=false)`
+`ProgramBlock.Run(blocks="",arg="",subgrid=false)`
 
     ProgramBlock.Run(blocks="AnotherPB",arg="Hello World !")
