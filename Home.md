@@ -184,31 +184,13 @@ A variable must be declared before being used, like this:
 
 ***
 
-There are 3 types of variables : string, number and id
+There are 5 types of variables : string, number, id, structure and array
 
 `string` Ex: "My string" : Represent text enclosed in quotation marks
 
 `num` Ex: 50 or 10.2 or 0.589785 etc. Just numbers 
 
 `id` Ex: 152546857452156985 : Represent the unique identification of a block. Got with this instruction [Block.GetList](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/BlockData#blockgetlist)
-
-Variables can be defined as array, structure or structure array (See below)
-
-***
-
-You can use "&" to concat values.
-
-    EVS:"Test":Start:1
-    SetDebug("lcd_debug",index=0)
-    var _myvar = 10
-    pers _mypers = 0
-    
-    _myvar = Add(_myvar,1)
-    _mypers = Add(_mypers,1)
-    console "var: " & _myvar     // result on debug screen : var: 11
-    console "pers: " & _mypers   // result on debug screen : pers: 1    pers: 2    pers: 3    ...
-
-In this example, each time the script is executed, "_myvar" is cleared/declared and incremented by 1, and will always display the value "11". "_mypers" will increment by 1 each time.
 
 ***
 
@@ -239,6 +221,11 @@ A variable can have distinct components and form a structure, with the separator
     _myStruct.2=41
     console _myStruct.2   // 41
 
+For example, a color is defined by a structure of 4 or 3 'num' components (num between 0 and 255) R:G:B:A (Alpha is optionnal and can be omitted)
+
+    var _color = 0:255:0:255
+    var _color2 = 0:255:0
+
 ***
 
 Structures can be defined as an array with the ';' separator.
@@ -258,6 +245,22 @@ The "*" character allows you to search for all components base on an index in an
     SetDebug("lcd_debug",index=0)
     var _myStruct="Paul":38;"Julien":12
     if Any(_myStruct[*.2],==,12) console "True"
+
+***
+
+You can use "&" to concat values.
+
+    EVS:"Test":Start:1
+    SetDebug("lcd_debug",index=0)
+    var _myvar = 10
+    pers _mypers = 0
+    
+    _myvar = Add(_myvar,1)
+    _mypers = Add(_mypers,1)
+    console "var: " & _myvar     // result on debug screen : var: 11
+    console "pers: " & _mypers   // result on debug screen : pers: 1    pers: 2    pers: 3    ...
+
+In this example, each time the script is executed, "_myvar" is cleared/declared and incremented by 1, and will always display the value "11". "_mypers" will increment by 1 each time.
 
 ***
 
