@@ -60,7 +60,7 @@ Return structure array:
 
 Return structure array:
 
-[Array] 1:(string)BlockName 2:(num)AccumulatedDamage 3:(num)BuildIntegrity 4:(num)BuildLevelRatio 5:(num)CurrentDamage 6:(num)DamageRatio 7:(num)MaxIntegrity
+[Array] 1:BlockNameat the start of the script 2:AccumulatedDamage(num) 3:BuildIntegrity(num) 4:BuildLevelRatio(num) 5:CurrentDamage(num) 6:DamageRatio(num) 7:MaxIntegrity(num)
 
 `Block.DamageInfos(blocks="",subgrid=false)`
 
@@ -149,8 +149,6 @@ Return simple structure:
 `type=hydrogen` hydrogen or oxygen
 
 ## Grid.ConnectedGrids
-
-// todo: filter grids by connection type
 
 Return array of name:
 
