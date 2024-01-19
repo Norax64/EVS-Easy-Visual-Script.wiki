@@ -274,6 +274,16 @@ In this example, each time the script is executed, "_myvar" is cleared/declared 
 
 ***
 
+You can directly apply an operation when editing a variable. With '+=' '-=' '*=' '/='
+
+    EVS:"Test":Once
+    var _myvar = 0
+    _myvar += 5 // 5
+    _myvar *= 2 // 10
+    _myvar -= 3 // 7
+
+***
+
 There are predefined variables that you can use without declaring them
 
 Sprites : Get an array of all images available for [AddIcon](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#addicon) and [Screen.AddImage](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#screenaddimage) (include modded texture)
