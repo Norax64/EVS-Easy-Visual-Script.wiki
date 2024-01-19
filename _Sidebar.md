@@ -5,6 +5,7 @@
     * [Script armgument](https://github.com/Norax64/-AVS-Advanced-Visual-Script/wiki#script-argument)
     * [Routines](https://github.com/Norax64/-AVS-Advanced-Visual-Script/wiki#routines)
     * [Variables](https://github.com/Norax64/-AVS-Advanced-Visual-Script/wiki#variables)
+    * [Predefined variables](https://github.com/Norax64/-AVS-Advanced-Visual-Script/wiki#predefined-variables)
     * [Storage](https://github.com/Norax64/-AVS-Advanced-Visual-Script/wiki#storage)
     * [Getting started](https://github.com/Norax64/-AVS-Advanced-Visual-Script/wiki#getting-started)
     * [Pb argument](https://github.com/Norax64/-AVS-Advanced-Visual-Script/wiki#programmable-block-argument)
