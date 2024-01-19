@@ -282,7 +282,7 @@ You can directly apply an operation when editing a variable. With '+=' '-=' '*='
     _myvar *= 2 // 10
     _myvar -= 3 // 7
 
-***
+## Predefined variables
 
 There are predefined variables that you can use without declaring them
 
