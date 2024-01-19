@@ -248,7 +248,7 @@ The "*" character allows you to search for all components base on an index in an
 
 ***
 
-You can use "&" to concat values.
+You can use "&" to concatenate values.
 
     EVS:"Test":Start:1
     SetDebug("lcd_debug",index=0)
