@@ -121,6 +121,16 @@ Ex:
 
 In this example, the text that appears on the screen is "It's false"
 
+An interesting function is Op() because it does not contain a separator and can therefore be used with more flexibility inside an instruction or a function.
+
+Example with a script that animates text on the screen:
+
+    EVS:"Anim":Start:0.1
+    var _i = 0
+    AddText("Text",pos=Op(0.02 * _i):0.1)
+    _i = Add(_i,1)
+    if Equal(_i,50) then _i = 0
+
 ## Script Argument
 
 Each script has an unique argument called 'arg'. This argument can be defined from an instruction or directly from the programmable block
