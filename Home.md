@@ -37,7 +37,7 @@ It is recommended to always use debugging until your script is completely finish
 
 ## Script options
 
-When you load the script into the programmable block, some options can be modified for your personal use.
+When you load the base script into the programmable block, some options can be modified for your personal use (at the start of the script).
 
 `TAG` default '[EVS]' Tag to apply to the name of the blocks containing your scripts
 
