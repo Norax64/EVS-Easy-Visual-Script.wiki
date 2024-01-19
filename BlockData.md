@@ -10,7 +10,9 @@ Get detailed information about ingame blocks. The return format can be of two di
 
 Return structure array:
 
-[Array] 1:BlockName(string) 2:CanPressurize(bool) 3:Depressurize(bool) 4:Status(string) 5:Ratio(num) 6:Percent(num) (Status: Depressurized|Depressurizing|Pressurized|Pressurizing)
+[Array] 1:BlockName(string) 2:CanPressurize(bool) 3:Depressurize(bool) 4:Status(string) 5:Ratio(num) 6:Percent(num) 
+
+(Status: Depressurized|Depressurizing|Pressurized|Pressurizing)
 
 `AirVent.Infos(blocks="",format=true,subgrid=false)`
 
