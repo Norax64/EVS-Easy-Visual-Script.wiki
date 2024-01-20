@@ -25,6 +25,7 @@
     * [Block.ApplyAction](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#blockapplyaction) [Block.SetProperty](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#blocksetproperty)
     * [Inventory.TransfertItem](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#inventorytransfertitem)
     * [ProgramBlock.Run](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#programblockrun)
+    * [IniSet](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Instructions#iniset)
 
 * [Functions](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Functions)
     * [Add](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Functions#add) [Sub](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Functions#sub) [Mult](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Functions#mult) [Div](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Functions#div)
