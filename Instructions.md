@@ -241,3 +241,16 @@ Execute programmable block. You cannot perform this action on the same block tha
 `ProgramBlock.Run(blocks="",arg="",subgrid=false)`
 
     ProgramBlock.Run(blocks="AnotherPB",arg="Hello World !")
+
+## IniSet
+
+Edit a key in custom data of a block. The text must have a recognized format in this form:
+
+    [section]
+    key=value
+
+`IniSet("block","section","key",<value>,subgrid=false)`
+
+`section` If the section does not exist, it will be created
+
+There is a function to retrieve the value of a key: 
