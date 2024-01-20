@@ -172,6 +172,15 @@ Return simple structure:
 
 `index=0` Assemblers/refineries have two inventories (index 0 for input, index 1 for output)
 
+## IniGet
+
+Return a simple value retrieved from the custom data of a block. The text must have a recognized format in this form:
+
+    [section]
+    key=value
+
+`IniGet("block","section","key",subgrid=false)`
+
 ## Inventory.GetItem
 
 Return simple structure:
