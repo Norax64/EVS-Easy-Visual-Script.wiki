@@ -46,6 +46,7 @@
     * [GasTank](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/BlockData#gastankinfos)
     * [Grid](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/BlockData#gridconnectedgrids)
     * [HydroEngine](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/BlockData#hydroengineinfos)
+    * [IniGet](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/BlockData#iniget)
     * [Inventory](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/BlockData#inventoryinfos)
     * [JumpDrive](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/BlockData#jumpdriveinfos)
     * [LandingGear](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/BlockData#landinggearinfos)
