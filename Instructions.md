@@ -253,4 +253,4 @@ Edit a key in custom data of a block. The text must have a recognized format in 
 
 `section` If the section does not exist, it will be created
 
-There is a function to retrieve the value of a key: [IniGet](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/BlockData#iniget)
+There is a function to retrieve the value of a key: [IniGet](https://github.com/Norax64/AVS-Advanced-Visual-Script/wiki/Ingame#iniget)
