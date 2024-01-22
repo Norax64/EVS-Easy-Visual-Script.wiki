@@ -107,6 +107,17 @@ Return structure array:
 
 `Block.GetPropertyList("block",subgrid=false)`
 
+## Block.IniGet
+
+Return a simple value retrieved from the custom data of a block. The text must have a recognized format in this form:
+
+    [section]
+    key=value
+
+`Block.IniGet("block","section","key",subgrid=false)`
+
+There is an instruction to edit/create section with key and value: [Block.IniSet](https://github.com/Norax64/EVS-Easy-Visual-Script/wiki/Instructions#block.iniset)
+
 ## Camera.Infos
 Get Detected entity.
 
@@ -171,17 +182,6 @@ Return simple structure:
 `Inventory.Infos(blocks="",index=0,format=true,subgrid=false)`
 
 `index=0` Assemblers/refineries have two inventories (index 0 for input, index 1 for output)
-
-## IniGet
-
-Return a simple value retrieved from the custom data of a block. The text must have a recognized format in this form:
-
-    [section]
-    key=value
-
-`IniGet("block","section","key",subgrid=false)`
-
-There is an instruction to edit/create section with key and value: [IniSet](https://github.com/Norax64/EVS-Easy-Visual-Script/wiki/Instructions#iniset)
 
 ## Inventory.GetItem
 
