@@ -63,119 +63,6 @@ When you load the base script into the programmable block, some options can be m
     EVS:"FirstScript":Once
     EVS:"FirstScript":Start:1 // runned every 1 second
 
-## Parameters and separator
-
-Each function and instruction contains parameters separated by the character ",". Certain parameters are mandatory and must appear, others are optional and can be omitted. Optional parameters contain a default value if omitted.
-
-Ex: `Block.ApplyAction(blocks="","action",subgrid=false)` or just `Block.ApplyAction("action")`
-
-In this instruction, two parameters are optional `blocks=""` and `subgrid=false` with their default value if omitted. But `"action"` is mandatory.
-
-The position of parameters does not matter, you can write `Block.ApplyAction(subgrid=false,blocks="","action")`
-
-On the other hand, regarding the mandatory parameters, the order is important because they have a search index. 
-
-Ex: `Block.SetProperty(blocks="","property",<value>,subgrid=false)`
-
-We cannot write `Block.SetProperty(blocks="",<value>,"property",subgrid=false)` because "property" have index 0 and "value" index 1.
-
-***
-
-Generally speaking, you will find most of the time the same parameters regarding the block search:
-
-`blocks=""` Represents part of the name of one or more blocks. If string is empty ("") or parameter is omitted, the script searches for all blocks in the grid (if subgrid=false). But remember: "Battery 1" "Battery 11" -> If blocks="Battery 1" : The result returns these two blocks.
-
-`subgrid=false` if false, only blocks on the same grid, otherwise, include all connected grids.
-
-`format=true` if true, convert number to a string with formated value. (5000 -> 5.00 K)
-
-Ex: 
-
-    var _myvar = Battery.Stored() // 3.00 MW:3.00 MW:1:100%                 (1:Current 2:Max 3:Ratio 4:Percent)
-    var _myvar = Battery.Stored(format=false) // 3000000:3000000:1:100      (in W not MW)
-
-***
-
-In most cases you cannot combine functions/instruction because they use the same separator ",".
-
-Ex: `var _myvar = Add(5,Sub(4,2))` Not working because "," is used by Add and Sub.
-
-But in some cases it is possible. Here is a list of possible combinations:
-
-    if <function> then <instruction>
-    for i=<function> to <function> do <instruction>
-    console <function>
-    var _myvar = <function>
-    var _myvar = <function> & <function> & <function>
-    storage <function>
-    Op(<function> + <function> * <function>)
-
-***
-
-A useful feature is the built-in conditional structure, You can test a value and apply a true or false result directly inside a function or an instruction with this format: bool ? True : False
-
-Ex:
-
-    var _myvar = Equal(5,6) // False
-    AddText(_myvar ? "It's true" : "It's false",pos=0.5:0.5,size=1.0)
-
-In this example, the text that appears on the screen is "It's false"
-
-An interesting function is Op() because it does not contain a separator and can therefore be used with more flexibility inside an instruction or a function.
-
-Example with a script that animates text on the screen:
-
-    EVS:"Anim":Start:0.1
-    var _i = 0
-    AddText("Text",pos=Op(0.02 * _i):0.1)
-    _i = Add(_i,1)
-    if Equal(_i,50) then _i = 0
-
-## Script Argument
-
-Each script has an unique argument called 'arg'. This argument can be defined from an instruction or directly from the programmable block
-
-ex: Create first script
-
-    EVS:"MyFirstScript":Stop
-    AddText(arg)
-
-And the second script (on other screen)
-
-    EVS:"MySecondScript":Once
-    Script.Run("MyFirstScript",arg="Hello world !")
-    
-Here, the first script is stopped and the second script run the first script with the argument "Hello World !"
-
-You can run the first script directly from the programmable block. Use this argument example in the terminal block: -run "FirstScript" "Hello World !"
-
-## Routines
-
-You can create routines in the code and call a routine whenever you want. Routines are interresisting if you have to repeat a piece of code several times.
-
-    EVS:"Test":Once
-    SetDebug("lcd_debug",index=0) // show degub info on a screen called 'lcd_debug' with the index 0
-    call "MyRout_1"
-    
-    ROUT:"MyRout_1"
-    console "call MyRout_1"
-    call "MyRout_2"
-    
-    ROUT:"MyRout_2"
-    console "call MyRout_2"
-
-Another more complex example:
-
-    EVS:"Test":Once
-    SetDebug("lcd_debug",index=0)
-    for i=1 to 5 do call "MyRout_1"
-    
-    ROUT:"MyRout_1"
-    for j=1 to 5 do call "MyRout_2"
-    
-    ROUT:"MyRout_2"
-    console "i=" & i & " : j=" & j
-
 ## Variables
 
 You can create, modify and use variables in your script to simplify writing
@@ -309,6 +196,120 @@ ColYellowTxt=70:70:0
 ColBlueFrame=0:50:100
 
 ColBlueBack=0:5:10
+
+## Parameters and separator
+
+Each function and instruction contains parameters separated by the character ",". Certain parameters are mandatory and must appear, others are optional and can be omitted. Optional parameters contain a default value if omitted.
+
+Ex: `Block.ApplyAction(blocks="","action",subgrid=false)` or just `Block.ApplyAction("action")`
+
+In this instruction, two parameters are optional `blocks=""` and `subgrid=false` with their default value if omitted. But `"action"` is mandatory.
+
+The position of parameters does not matter, you can write `Block.ApplyAction(subgrid=false,blocks="","action")`
+
+On the other hand, regarding the mandatory parameters, the order is important because they have a search index. 
+
+Ex: `Block.SetProperty(blocks="","property",<value>,subgrid=false)`
+
+We cannot write `Block.SetProperty(blocks="",<value>,"property",subgrid=false)` because "property" have index 0 and "value" index 1.
+
+***
+
+Generally speaking, you will find most of the time the same parameters regarding the block search:
+
+`blocks=""` Represents part of the name of one or more blocks. If string is empty ("") or parameter is omitted, the script searches for all blocks in the grid (if subgrid=false). But remember: "Battery 1" "Battery 11" -> If blocks="Battery 1" : The result returns these two blocks.
+
+`subgrid=false` if false, only blocks on the same grid, otherwise, include all connected grids.
+
+`format=true` if true, convert number to a string with formated value. (5000 -> 5.00 K)
+
+Ex: 
+
+    var _myvar = Battery.Stored() // 3.00 MW:3.00 MW:1:100%                 (1:Current 2:Max 3:Ratio 4:Percent)
+    var _myvar = Battery.Stored(format=false) // 3000000:3000000:1:100      (in W not MW)
+
+***
+
+In most cases you cannot combine functions/instruction because they use the same separator ",".
+
+Ex: `var _myvar = Add(5,Sub(4,2))` Not working because "," is used by Add and Sub.
+
+Ex: `var _myvar = Add(5,Round(5.5))` Works because Round(5.5) doesn't use ","
+
+But in some cases it is possible. Here is a list of possible combinations:
+
+    if <function> then <instruction>
+    for i=<function> to <function> do <instruction>
+    console <function>
+    var _myvar = <function>
+    var _myvar = <function> & <function> & <function>
+    storage <function>
+    Op(<function> + <function> * <function>)
+
+***
+
+A useful feature is the built-in conditional structure, You can test a value and apply a true or false result directly inside a function or an instruction with this format: bool ? True : False
+
+Ex:
+
+    var _myvar = Equal(5,6) // False
+    AddText(_myvar ? "It's true" : "It's false",pos=0.5:0.5,size=1.0)
+
+In this example, the text that appears on the screen is "It's false"
+
+An interesting function is Op() because it does not contain a separator and can therefore be used with more flexibility inside an instruction or a function.
+
+Example with a script that animates text on the screen:
+
+    EVS:"Anim":Start:0.1
+    pers _i = 0
+    AddText("Text",pos=Op(0.02 * _i):0.1)
+    _i = Equal(_i,50) ? 0 : _i + 1
+
+## Script Argument
+
+Each script has an unique argument called 'arg'. This argument can be defined from an instruction or directly from the programmable block
+
+ex: Create first script
+
+    EVS:"MyFirstScript":Stop
+    AddText(arg)
+
+And the second script (on other screen)
+
+    EVS:"MySecondScript":Once
+    Script.Run("MyFirstScript",arg="Hello world !")
+    
+Here, the first script is stopped and the second script run the first script with the argument "Hello World !"
+
+You can run the first script directly from the programmable block. Use this argument example in the terminal block: -run "FirstScript" "Hello World !"
+
+## Routines
+
+You can create routines in the code and call a routine whenever you want. Routines are interresisting if you have to repeat a piece of code several times.
+
+    EVS:"Test":Once
+    SetDebug("lcd_debug",index=0) // show degub info on a screen called 'lcd_debug' with the index 0
+    call "MyRout_1"
+    
+    ROUT:"MyRout_1"
+    console "call MyRout_1"
+    call "MyRout_2"
+    
+    ROUT:"MyRout_2"
+    console "call MyRout_2"
+
+Another more complex example:
+
+    EVS:"Test":Once
+    SetDebug("lcd_debug",index=0)
+    for i=1 to 5 do call "MyRout_1"
+    
+    ROUT:"MyRout_1"
+    for j=1 to 5 do call "MyRout_2"
+    
+    ROUT:"MyRout_2"
+    console "i=" & i & " : j=" & j
 
 ## Storage
 
