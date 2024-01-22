@@ -70,6 +70,12 @@ Test if the first number is less or equal than the second
 
 `LessEqual(value1,value2)`
 
+## Empty
+
+Test if a variable contains a value. Return true or false.
+
+`Empty(variable)`
+
 ## Round
 Round a number
 
