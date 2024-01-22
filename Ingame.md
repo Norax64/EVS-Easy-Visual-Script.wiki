@@ -130,7 +130,7 @@ Return structure array:
 
 `Connector.Infos(blocks="",subgrid=false)`
 
-## Doors.Infos
+## Door.Infos
 
 Return simple structure:
 
