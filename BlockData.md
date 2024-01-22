@@ -181,6 +181,8 @@ Return a simple value retrieved from the custom data of a block. The text must h
 
 `IniGet("block","section","key",subgrid=false)`
 
+There is an instruction to edit/create section with key and value: [IniSet](https://github.com/Norax64/EVS-Easy-Visual-Script/wiki/Instructions#iniset)
+
 ## Inventory.GetItem
 
 Return simple structure:
