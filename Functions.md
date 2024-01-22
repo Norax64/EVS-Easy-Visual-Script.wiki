@@ -1,3 +1,11 @@
+# Functions
+
+All functions that return "True" or "False" can be reversed with "!"
+
+    var _myvar
+    console Empty(_myvar)  // return True
+    console !Empty(_myvar) // return False
+
 ## Add
 Add two numbers
 
@@ -121,7 +129,7 @@ Splits a string into an array of strings separated by the split delimiters.
 `empty=false` Keep empty elements
 
     Split("My example"," ") // My;example
-    Split("Output : 5.0Mw"," |:|Mw") // Output;5.0
+    Split("Output : 5.0Mw",":|Mw") // Output;5.0
 
 ## Color
 Calculate a color based on a gradient. Commonly used for progress bars
