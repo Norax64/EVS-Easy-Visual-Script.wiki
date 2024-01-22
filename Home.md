@@ -31,7 +31,7 @@ You can comment your code with "//"
 
 It is possible to create "routines" and call a routine at any time.
 
-An important instruction allows you to debug your script during the execution in order to understand the sequential flow of the code and display the details of a possible error. Debugging should be set on another screen with this instruction: `SetDebug("BlockScreen",index=0)`
+An important instruction allows you to debug your script during the execution in order to understand the sequential flow of the code and display the details of a possible error. Debugging should be set on another screen with this instruction: `StartDebug("BlockScreen",index=0)`
 
 It is recommended to always use debugging until your script is completely finished
 
