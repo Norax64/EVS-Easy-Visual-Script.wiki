@@ -121,9 +121,9 @@ Add texture on screen.
 
 `AddIcon("name",pos=0.5:0.5,size=0.5:0.5,orient=0,align=center,height=center,color=255:255:255,preserveratio=false)`
 
-(align: left|right|center) 
+`align` Width position "left | right | center"
 
-(height: up|down|center)
+`height` height position "up | down | center"
 
 `orient` Set orientation in degre 
 
@@ -137,9 +137,9 @@ Add a frame with a thickness of 1 pixel
 
 `AddFrame(pos=0.5:0.5,size=0.5:0.5,align=center,height=center,color=255:255:255,background=true)`
 
-(align: left|right|center) 
+`align` Width position "left | right | center"
 
-(height: up|down|center)
+`height` height position "up | down | center"
 
 `background=true` Partially transparent background, based on the defined color
 
@@ -150,9 +150,9 @@ Add progress bar on screen. If size X is greater than size Y, the progress bar i
 
 `AddBar(pos=0.5:0.5,size=0.5:0.05,<ratio>,align=center,height=center,color=255:255:255,backcol:0:5:10,bordercol=0:0:0:0)`
 
-(align: left|right|center) 
+`align` Width position "left | right | center"
 
-(height: up|down|center)
+`height` height position "up | down | center"
 
 `<ratio>` Current position of the progreess bar (between 0 to 1)
 
@@ -168,9 +168,9 @@ Add progress bar on screen, with a color gradien.
 
 `AddBar(pos=0.5:0.5,size=0.5:0.05,<ratio>,align=center,height=center,tiles=50,space=0,col1=255:255:255,col2=255:255:255,col3=255:255:255,backcol:0:5:10,bordercol=0:0:0:0)`
 
-(align: left|right|center) 
+`align` Width position "left | right | center"
 
-(height: up|down|center)
+`height` height position "up | down | center"
 
 `tiles=50` Number of segments
 
@@ -185,9 +185,9 @@ Add graphic on screen.
 
 `AddGraph(pos=0.5:0.5,size=0.5:0.5,ArrayRatio,align=center,height=center,space=0,color=255:255:255,bordercol=0:100:200)`
 
-(align: left|right|center) 
+`align` Width position "left | right | center"
 
-(height: up|down|center)
+`height` height position "up | down | center"
 
 `ArrayRatio` The number of points determines the thickness and period of the graph
 
